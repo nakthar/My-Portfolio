@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nasrin Akthar — Computer Science student and aspiring software developer.">
+  <title>Nasrin Akthar | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style2.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<header class="header">
+  <nav class="nav container" aria-label="Main navigation">
+    <a class="logo" href="#home" aria-label="Nasrin Akthar home">N<span>.</span>A.</a>
+    <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+      <i></i><i></i><i></i>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a class="active" href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="resume-btn" href="resume.pdf" download>Resume <span>↓</span></a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero container section" id="home">
+    <div class="hero-text reveal">
+      <p class="eyebrow"><span class="pulse"></span> COMPUTER SCIENCE STUDENT <span class="eyebrow-divider">·</span> DETROIT, MI</p>
+      <h1>Hi, I'm<br><span class="gradient">Nasrin Akthar.</span></h1>
+      <h2>Computer Science Student <span>|</span> Aspiring Software Developer</h2>
+      <p class="intro">I build, explore, and learn through technology. I'm passionate about developing useful software, working with data, and turning ideas into practical solutions.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">View My Projects <b>→</b></a>
+        <a class="btn secondary" href="#contact">Contact Me</a>
+      </div>
+      <div class="social">
+        <a href="https://github.com/yourusername" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a href="mailto:nakthar@udmercy.edu">Email ↗</a>
+      </div>
+    </div>
+
+    <div class="hero-art reveal" aria-label="Profile portrait">
+      <div class="orbit outer"></div>
+      <div class="orbit middle"></div>
+      <div class="orbit inner"></div>
+      <span class="orb-dot dot-a"></span><span class="orb-dot dot-b"></span><span class="orb-dot dot-c"></span>
+      <div class="portrait">
+        <img src="images/profile.jpg" alt="Portrait of Nasrin Akthar" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <span class="initials">N.A.</span>
+      </div>
+      <div class="float-label"><span>✦</span> Always learning</div>
+    </div>
+  </section>
+
+  <section class="about section" id="about">
+    <div class="container">
+      <div class="about-overview">
+        <div class="about-copy reveal">
+          <p class="eyebrow">A LITTLE ABOUT ME</p>
+          <h2>Curious by nature.<br><span class="gradient">Driven by technology.</span></h2>
+          <p>I'm a Computer Science student at the University of Detroit Mercy with interests in software development, data, and emerging technologies. Through coursework, projects, and collaborative experiences, I'm building my technical foundation and learning how to turn ideas into practical solutions.</p>
+          <div class="education">
+            <span class="education-icon">✦</span>
+            <div><strong>University of Detroit Mercy</strong><small>Computer Science · Expected 2028</small></div>
+          </div>
+        </div>
+        <div class="stats reveal">
+          <article class="stat-card"><b class="stat-icon">⌘</b><strong>5+</strong><span>Projects</span></article>
+          <article class="stat-card"><b class="stat-icon">✧</b><strong>2028</strong><span>Expected Graduation</span></article>
+          <article class="stat-card"><b class="stat-icon">★</b><strong>Always</strong><span>Learning & Growing</span></article>
+        </div>
+      </div>
+
+      <div class="skills reveal">
+        <div class="skills-heading">
+          <div><p class="eyebrow">MY TOOLKIT</p><h3>Technical Skills</h3></div>
+          <p>Technologies I've worked with</p>
+        </div>
+        <div class="skill-grid">
+          <div class="skill"><b class="java">♨</b><span>Java</span></div>
+          <div class="skill"><b class="cpp">C++</b><span>C++</span></div>
+          <div class="skill"><b class="python">Py</b><span>Python</span></div>
+          <div class="skill"><b class="sql">▤</b><span>SQL</span></div>
+          <div class="skill"><b class="js">JS</b><span>JavaScript</span></div>
+          <div class="skill"><b class="html">5</b><span>HTML</span></div>
+          <div class="skill"><b class="css">3</b><span>CSS</span></div>
+          <div class="skill"><b class="git">⌘</b><span>Git / GitHub</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects section" id="projects">
+    <div class="container">
+      <div class="heading heading-row reveal">
+        <div><p class="eyebrow">WHAT I'VE BEEN BUILDING</p><h2>Featured <span class="gradient">Projects</span></h2></div>
+        <a href="#projects" class="text-link">View All →</a>
+      </div>
+      <div class="project-grid">
+        <article class="project reveal">
+          <div class="project-visual maze"><div class="fake-window"><div class="window-bar"><i></i><i></i><i></i></div><strong>▦ ╱╲ ▦<br>╲ ▦ ╱</strong></div></div>
+          <div class="project-body"><small>GAME DEVELOPMENT <em>01</em></small><h3>AI-Assisted Gravity Maze</h3><p>A Java-based maze game exploring pathfinding, gameplay mechanics, and AI-assisted development.</p><div class="tags"><span>Java</span><span>JavaFX</span><span>CSS</span></div><a href="https://github.com/yourusername" target="_blank" rel="noreferrer">View Project ↗</a></div>
+        </article>
+        <article class="project reveal">
+          <div class="project-visual bank"><div class="crest"><small>GRINGOTTS</small><b>G</b><small>WIZARDING BANK</small></div></div>
+          <div class="project-body"><small>APPLICATION DEVELOPMENT <em>02</em></small><h3>Gringotts Bank Manager</h3><p>A C++ application focused on managing fictional banking operations and practicing object-oriented programming.</p><div class="tags"><span>C++</span><span>OOP</span></div><a href="https://github.com/yourusername" target="_blank" rel="noreferrer">View Project ↗</a></div>
+        </article>
+        <article class="project reveal">
+          <div class="project-visual dashboard"><div class="dash"><div class="dash-title"></div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div><hr></div></div>
+          <div class="project-body"><small>CLIENT PROJECT <em>03</em></small><h3>Vitia System Health Dashboard</h3><p>A system health dashboard for monitoring services, tracking endpoint status, and managing incidents.</p><div class="tags"><span>JavaScript</span><span>SQL</span><span>HTML/CSS</span></div><a href="https://github.com/yourusername" target="_blank" rel="noreferrer">View Project ↗</a></div>
+        </article>
+        <article class="project reveal">
+          <div class="project-visual data"><div class="data-bars"><i></i><i></i><i></i><i></i><i></i></div><div class="ring">DATA</div></div>
+          <div class="project-body"><small>DATA ANALYSIS <em>04</em></small><h3>Customer Segmentation & Analysis</h3><p>A collaborative project involving customer interaction data, preprocessing, SQL, and analysis.</p><div class="tags"><span>SQL</span><span>SQLite</span><span>Data Analysis</span></div><a href="https://github.com/yourusername" target="_blank" rel="noreferrer">View Project ↗</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="experience section" id="experience">
+    <div class="container">
+      <div class="heading reveal"><p class="eyebrow">MY JOURNEY</p><h2>Experience & <span class="gradient">Growth</span></h2></div>
+      <div class="timeline">
+        <article class="timeline-item reveal"><span class="timeline-dot"></span><div class="timeline-card"><div class="meta"><span>University of Detroit Mercy</span><span>Sep 2026 – Present</span></div><h3>Seasonal Computer Science Teaching Assistant</h3><p>Support students during computer science labs, assist with coursework questions, and collaborate with the instructor to support learning.</p><div class="tags"><span>Programming</span><span>Communication</span><span>Problem Solving</span></div></div></article>
+        <article class="timeline-item reveal"><span class="timeline-dot"></span><div class="timeline-card"><div class="meta"><span>Growth Partner AI · Project</span><span>Project Experience</span></div><h3>Customer Segmentation & Sales Conversion</h3><p>Collaborated on a data-focused project involving customer interaction data, preprocessing, SQL, and analysis to support business insights.</p><div class="tags"><span>SQL</span><span>SQLite</span><span>Team Collaboration</span></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact section" id="contact">
+    <div class="container">
+      <div class="contact-box reveal">
+        <div class="contact-main"><p class="eyebrow">HAVE A PROJECT OR OPPORTUNITY?</p><h2>Let's build something<br><span class="gradient">meaningful.</span></h2><p>I'm interested in connecting, learning about new opportunities, and discussing technology.</p><a class="btn primary" href="mailto:nakthar@udmercy.edu">Get in Touch <b>→</b></a></div>
+        <div class="contact-side"><span class="contact-spark">✦</span><h3>Let's Connect</h3><p>Have a question or want to collaborate?</p><a href="mailto:nakthar@udmercy.edu">nakthar@udmercy.edu ↗</a><div class="contact-social"><a href="https://github.com/yourusername" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://linkedin.com/in/yourusername" target="_blank" rel="noreferrer">LinkedIn ↗</a></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="container"><a class="logo" href="#home">N<span>.</span>A.</a><p>Designed & built by Nasrin Akthar · <span id="year">2026</span></p><a href="#home">Back to top ↑</a></div></footer>
+</body>
+</html>
