@@ -27,12 +27,16 @@
             </button>
 
             <ul class="nav-links">
-                <li><a class="active" href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+        <li><a class="active" href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#challenges">Challenges</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#organization">Organization</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
 
             <a href="resume.pdf" class="resume-btn" download>
                 Resume <span>↓</span>
@@ -144,6 +148,40 @@
                     <small>Learning & Growing</small>
                 </article>
             </div>
+
+            <div class="exploring-tags">
+                <span>Generative AI</span>
+                <span>Machine Learning</span>
+                <span>Model Evaluation</span>
+                <span>Backend Development</span>
+                <span>Data Engineering</span>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="skills section" id="skills">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">MY TOOLKIT</p>
+                    <h2>Technical Skills</h2>
+                </div>
+                <button class="text-link" id="toggleSkills">View More →</button>
+            </div>
+
+            <div class="skill-grid">
+                <div class="skill"><b class="java">♨</b><span>Java</span></div>
+                <div class="skill"><b class="cpp">C++</b><span>C++</span></div>
+                <div class="skill"><b class="python">Py</b><span>Python</span></div>
+                <div class="skill"><b class="sql">▤</b><span>SQL</span></div>
+                <div class="skill"><b class="js">JS</b><span>JavaScript</span></div>
+                <div class="skill"><b class="html">5</b><span>HTML</span></div>
+                <div class="skill skill-hidden"><b class="css">3</b><span>CSS</span></div>
+                <div class="skill skill-hidden"><b class="git">⌘</b><span>Git / GitHub</span></div>
+                <div class="skill skill-hidden"><b class="react">⚛</b><span>React</span></div>
+                <div class="skill skill-hidden"><b class="agile">A</b><span>Agile</span></div>
+                <div class="skill skill-hidden"><b class="scrum">S</b><span>Scrum</span></div>
+                <div class="skill skill-hidden"><b class="render">R</b><span>Render</span></div>
+            </div>
         </section>
 
         <!-- PROJECTS -->
@@ -153,13 +191,51 @@
                     <p class="eyebrow">A SELECTION OF MY WORK</p>
                     <h2>My <span class="gradient-text">Projects</span></h2>
                 </div>
-                <a href="#contact" class="text-link">More about my work →</a>
+                <button class="text-link" id="toggleProjects">View More →</button>
             </div>
 
             <div class="project-grid">
+
+                <!-- VITIA -->
+                <article class="project-card">
+                    <div class="project-image dashboard-image">
+                        <span class="project-number">01 / CLIENT PROJECT · FALL 2026</span>
+                        <div class="dashboard-art">
+                            <div class="dashboard-sidebar"></div>
+                            <div class="dashboard-content">
+                                <div class="dashboard-heading"></div>
+                                <div class="dashboard-chart"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                                <div class="dashboard-lines"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Vitia System Health Dashboard</h3>
+                        <p>Collaborated with a real-world client to develop a system monitoring and incident management dashboard. Contributed to requirements gathering, front-end and back-end development, database integration, and iterative testing.</p>
+                        <div class="tags"><span>JavaScript</span><span>SQL</span><span>HTML/CSS</span><span>Agile</span><span>Scrum</span></div>
+                    </div>
+                </article>
+
+                <!-- CUSTOMER SEGMENTATION -->
+                <article class="project-card">
+                    <div class="project-image data-image">
+                        <span class="project-number">02 / DATA MINING · FALL 2026</span>
+                        <div class="data-art">
+                            <div class="data-bars"><i></i><i></i><i></i><i></i><i></i></div>
+                            <div class="data-circle">DATA</div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Customer Segmentation & Sales Prediction</h3>
+                        <p>Collaborated with Growth Partner AI to integrate and preprocess prospect engagement data, analyze customer segments, and develop predictive models to support sales conversion insights.</p>
+                        <div class="tags"><span>SQL</span><span>SQLite</span><span>Data Mining</span><span>Predictive Modeling</span></div>
+                    </div>
+                </article>
+
+                <!-- GRAVITY MAZE -->
                 <article class="project-card">
                     <div class="project-image maze-image">
-                        <span class="project-number">01 / GAME DEVELOPMENT</span>
+                        <span class="project-number">03 / GAME DEVELOPMENT · WINTER 2026</span>
                         <div class="maze-art">
                             <div class="maze-square square-one"></div>
                             <div class="maze-square square-two"></div>
@@ -168,90 +244,594 @@
                         </div>
                     </div>
                     <div class="project-info">
-                        <h3>Gravity Maze Game</h3>
-                        <p>Java-based maze game featuring pathfinding concepts and AI-assisted development.</p>
-                        <div class="tags"><span>Java</span><span>JavaFX</span><span>CSS</span></div>
-                        <a href="#" class="project-link">View Project <span>↗</span></a>
+                        <h3>AI-Assisted Gravity Maze</h3>
+                        <p>Developed a 2D grid-based puzzle game involving directional movement and path planning. Used iterative AI-assisted development to refine game logic, debug code, and improve the interface.</p>
+                        <div class="tags"><span>Java</span><span>JavaFX</span><span>CSS</span><span>AI Tools</span></div>
                     </div>
                 </article>
 
-                <article class="project-card">
+                <!-- INFINITY MARKETPLACE -->
+                <article class="project-card" project-hidden>
+                    <div class="project-image marketplace-image">
+                        <span class="project-number">04 / WEB DEVELOPMENT · WINTER 2026</span>
+                        <div class="marketplace-art">∞</div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Infinity Marketplace</h3>
+                        <p>Built a server-based marketplace application with user authentication, profile rendering, and item purchasing. Integrated JSON persistence and transaction logic to update balances and inventory.</p>
+                        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub</span></div>
+                    </div>
+                </article>
+
+                <!-- STOCKS APP -->
+                <article class="project-card" project-hidden>
+                    <div class="project-image stocks-image">
+                        <span class="project-number">05 / WEB DEVELOPMENT · WINTER 2026</span>
+                        <div class="stocks-art">↗</div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Stocks Web Application</h3>
+                        <p>Created a single-page stock application using vanilla JavaScript, dynamic DOM manipulation, JSON parsing, and event delegation to manage users, portfolios, and stock details.</p>
+                        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>JSON</span></div>
+                    </div>
+                </article>
+
+                <!-- PIZZA COMPANY -->
+                <article class="project-card" project-hidden>
+                    <div class="project-image pizza-image">
+                        <span class="project-number">06 / JAVA DEVELOPMENT · FALL 2025</span>
+                        <div class="simple-art">🍕</div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Pizza Company</h3>
+                        <p>Engineered a JavaFX application for customizing pizzas through real-time image layering. Used object-oriented design and StackPane rendering, with options to reset orders or export pizza images as PNG files.</p>
+                        <div class="tags"><span>Java</span><span>JavaFX</span><span>OOP</span></div>
+                    </div>
+                </article>
+
+                <!-- HANGMAN -->
+                <article class="project-card" project-hidden>
+                    <div class="project-image hangman-image">
+                        <span class="project-number">07 / GAME DEVELOPMENT · FALL 2025</span>
+                        <div class="simple-art">?</div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Hangman Application</h3>
+                        <p>Developed a JavaFX Hangman game with event-driven gameplay, interactive layouts, guess tracking, dynamic letter reveals, and a reset feature.</p>
+                        <div class="tags"><span>Java</span><span>JavaFX</span><span>ArrayList</span></div>
+                    </div>
+                </article>
+
+                <!-- GRINGOTTS -->
+                <article class="project-card" project-hidden>
                     <div class="project-image bank-image">
-                        <span class="project-number">02 / APPLICATION DEVELOPMENT</span>
-                        <div class="bank-art">
-                            <span>G</span>
-                            <small>GRINGOTTS</small>
-                            <small>WIZARDING BANK</small>
+                        <span class="project-number">08 / APPLICATION DEVELOPMENT · FALL 2025</span>
+                        <div class="bank-art"><span>G</span><small>GRINGOTTS</small><small>WIZARDING BANK</small></div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Gringotts Wizarding Bank Manager</h3>
+                        <p>Developed a multi-class C++ banking system featuring deposits, withdrawals, currency conversion, transaction tracking, dynamic memory management, and validation.</p>
+                        <div class="tags"><span>C++</span><span>OOP</span><span>Memory Management</span></div>
+                    </div>
+                </article>
+
+                <!-- BIKE SHARING -->
+                <article class="project-card" project-hidden>
+                    <div class="project-image bike-image">
+                        <span class="project-number">09 / DATABASE ANALYSIS · WINTER 2026</span>
+                        <div class="simple-art">🚲</div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Bike Sharing Database</h3>
+                        <p>Structured a two-year Boston Blue Bikes dataset in SQLite, creating relational tables, validating foreign-key relationships, and preparing multi-quarter station and trip data for analysis.</p>
+                        <div class="tags"><span>SQL</span><span>SQLite</span><span>Data Cleaning</span></div>
+                    </div>
+                </article>
+
+                <!-- WEATHER -->
+                <article class="project-card" project-hidden>
+                    <div class="project-image weather-image">
+                        <span class="project-number">10 / DATA ANALYSIS · WINTER 2026</span>
+                        <div class="simple-art">☀</div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Michigan Weather Data Analysis</h3>
+                        <p>Analyzed a year-long Michigan weather dataset using SQLite queries and Excel visualizations to identify temperature and precipitation trends.</p>
+                        <div class="tags"><span>SQL</span><span>SQLite</span><span>Excel</span></div>
+                    </div>
+                </article>
+
+                <!-- EDA -->
+                <article class="project-card" project-hidden>
+                    <div class="project-image data-image">
+                        <span class="project-number">11 / DATA ANALYSIS · WINTER 2026</span>
+                        <div class="data-art">
+                            <div class="data-bars"><i></i><i></i><i></i><i></i><i></i></div>
+                            <div class="data-circle">EDA</div>
                         </div>
                     </div>
                     <div class="project-info">
-                        <h3>Gringotts Bank Manager</h3>
-                        <p>C++ application for managing fictional banking operations using object-oriented concepts.</p>
-                        <div class="tags"><span>C++</span><span>OOP</span></div>
-                        <a href="#" class="project-link">View Project <span>↗</span></a>
+                        <h3>Exploratory Data Analysis</h3>
+                        <p>Designed a relational database, wrote SQL queries, explored a real-world dataset, and presented findings through visualizations and a structured analytical report.</p>
+                        <div class="tags"><span>SQL</span><span>SQLite</span><span>GitHub</span></div>
                     </div>
                 </article>
 
-                <article class="project-card">
-                    <div class="project-image dashboard-image">
-                        <span class="project-number">03 / CLIENT PROJECT</span>
-                        <div class="dashboard-art">
-                            <div class="dashboard-sidebar"></div>
-                            <div class="dashboard-content">
-                                <div class="dashboard-heading"></div>
-                                <div class="dashboard-chart">
-                                    <i></i><i></i><i></i><i></i><i></i><i></i>
-                                </div>
-                                <div class="dashboard-lines"></div>
+                <!-- LIBRARY -->
+                <article class="project-card" project-hidden>
+                    <div class="project-image library-image">
+                        <span class="project-number">12 / APPLICATION DEVELOPMENT · WINTER 2025</span>
+                        <div class="simple-art">▤</div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Library Management System</h3>
+                        <p>Designed a C++ system supporting member and administrator operations, role-based functionality, custom data categories, and safeguards for borrowing limits and invalid selections.</p>
+                        <div class="tags"><span>C++</span><span>OOP</span><span>Validation</span></div>
+                    </div>
+                </article>
+
+                <!-- ADVENTURE GAME -->
+                <article class="project-card" project-hidden>
+                    <div class="project-image adventure-image">
+                        <span class="project-number">13 / GAME DEVELOPMENT · WINTER 2025</span>
+                        <div class="simple-art">⚔</div>
+                    </div>
+                    <div class="project-info">
+                        <h3>C++ Adventure Game</h3>
+                        <p>Built an adventure game using inheritance and polymorphism, with inventory management, item interactions, player movement, and defined gameplay objectives.</p>
+                        <div class="tags"><span>C++</span><span>Inheritance</span><span>Polymorphism</span></div>
+                    </div>
+                </article>
+
+                <!-- HARRY POTTER TAVERN -->
+                <article class="project-card" project-hidden>
+                    <div class="project-image tavern-image">
+                        <span class="project-number">14 / WEB DEVELOPMENT · WINTER 2026</span>
+                        <div class="simple-art">✦</div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Harry Potter Tavern</h3>
+                        <p>Built a four-page restaurant website using semantic HTML5 and CSS, featuring consistent navigation, a review form, and a formatted hours-of-operation table.</p>
+                        <div class="tags"><span>HTML5</span><span>CSS</span><span>Web Design</span></div>
+                    </div>
+                </article>
+
+                <!-- AI AGENT -->
+                <article class="project-card" project-hidden>
+                    <div class="project-image ai-image">
+                        <span class="project-number">15 / ARTIFICIAL INTELLIGENCE · WINTER 2026</span>
+                        <div class="simple-art">✧</div>
+                    </div>
+                    <div class="project-info">
+                        <h3>AI Agent Design</h3>
+                        <p>Designed and tested a custom Microsoft Copilot 365 agent by defining its purpose, prompts, users, and reference files. Evaluated its performance, limitations, and responsible use.</p>
+                        <div class="tags"><span>Microsoft Copilot</span><span>Prompt Design</span><span>AI Evaluation</span></div>
+                    </div>
+                </article>
+
+                <!-- RESEARCH SYMPOSIUM -->
+                <article class="project-card" project-hidden>
+                    <div class="project-image research-image">
+                        <span class="project-number">16 / RESEARCH · FALL 2025</span>
+                        <div class="simple-art">✿</div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Research Symposium Poster Presentation</h3>
+                        <p>Collaborated with a four-member team to investigate how leaf pigmentation relates to stomatal openness in green and purple bean leaves, gathering observations and presenting findings.</p>
+                        <div class="tags"><span>Research</span><span>Data Collection</span><span>Presentation</span></div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Engineering Challenges -->
+         <section class="challenges section" id="challenges">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">HOW I APPROACH PROBLEMS</p>
+                    <h2>Engineering <span class="gradient-text">Challenges</span></h2>
+                    <p class="section-subtitle">
+                        Technical experiences that demonstrate how I investigate,
+                        approach, and learn from problems.
+                    </p>
+                </div>
+            </div>
+
+            <div class="challenge-grid">
+
+                <article class="challenge-card">
+                    <span class="challenge-number">01</span>
+                    <p class="project-type">FULL-STACK DEVELOPMENT</p>
+                    <h3>Debugging Dashboard Integration</h3>
+
+                    <div class="challenge-part">
+                        <strong>Challenge</strong>
+                        <p>
+                            The embedded dashboard did not consistently display
+                            updated service statuses.
+                        </p>
+                    </div>
+
+                    <div class="challenge-part">
+                        <strong>Investigation</strong>
+                        <p>
+                            Examined API responses, frontend state updates,
+                            and differences between embedded and standalone
+                            dashboard behavior.
+                        </p>
+                    </div>
+
+                    <div class="challenge-part">
+                        <strong>Resolution</strong>
+                        <p>
+                            Document the specific fix you implemented and
+                            how you verified the behavior before publishing
+                            this section.
+                        </p>
+                    </div>
+
+                    <div class="tags">
+                        <span>JavaScript</span>
+                        <span>APIs</span>
+                        <span>Debugging</span>
+                    </div>
+                </article>
+
+                <article class="challenge-card">
+                    <span class="challenge-number">02</span>
+                    <p class="project-type">DATA ENGINEERING</p>
+                    <h3>Integrating Multiple Datasets</h3>
+
+                    <div class="challenge-part">
+                        <strong>Challenge</strong>
+                        <p>
+                            Combining LinkedIn invitations, connections,
+                            messages, and meeting records into one dataset.
+                        </p>
+                    </div>
+
+                    <div class="challenge-part">
+                        <strong>Approach</strong>
+                        <p>
+                            Worked with data cleaning, record integration,
+                            variable creation, and preprocessing to establish
+                            a consistent analytical dataset.
+                        </p>
+                    </div>
+
+                    <div class="challenge-part">
+                        <strong>Learning</strong>
+                        <p>
+                            Data quality and preprocessing decisions directly
+                            influence the reliability of downstream analysis.
+                        </p>
+                    </div>
+
+                    <div class="tags">
+                        <span>SQLite</span>
+                        <span>SQL</span>
+                        <span>Data Cleaning</span>
+                    </div>
+                </article>
+
+                <article class="challenge-card">
+                    <span class="challenge-number">03</span>
+                    <p class="project-type">TEAM DEVELOPMENT</p>
+                    <h3>Managing Git Branches and Collaboration</h3>
+
+                    <div class="challenge-part">
+                        <strong>Challenge</strong>
+                        <p>
+                            Working with separate feature branches and
+                            reconciling differences between local and
+                            remote changes.
+                        </p>
+                    </div>
+
+                    <div class="challenge-part">
+                        <strong>Approach</strong>
+                        <p>
+                            Examined branch history, compared changes,
+                            and worked through merge conflicts.
+                        </p>
+                    </div>
+
+                    <div class="challenge-part">
+                        <strong>Learning</strong>
+                        <p>
+                            Version control requires careful coordination,
+                            communication, and verification.
+                        </p>
+                    </div>
+
+                    <div class="tags">
+                        <span>Git</span>
+                        <span>GitHub</span>
+                        <span>Collaboration</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section class="experience section" id="experience">
+            <div class="container">
+                <div class="heading reveal">
+                    <p class="eyebrow">MY JOURNEY</p>
+                    <h2>Experience & <span class="gradient">Growth</span></h2>
+                </div>
+
+                <div class="timeline">
+
+                    <article class="timeline-item reveal">
+                        <span class="timeline-dot"></span>
+                        <div class="timeline-card">
+                            <div class="meta">
+                                <span>University of Detroit Mercy</span>
+                                <span>Sep 2026 – Present</span>
+                            </div>
+                            <h3>Computer Science Teaching Assistant</h3>
+                            <p>Support students during programming labs by explaining concepts, debugging code, and reinforcing course material. Grade assignments and projects, provide individual guidance on algorithms and data structures, and collaborate with the instructor to support lab operations.</p>
+                            <div class="tags">
+                                <span>Programming</span>
+                                <span>Debugging</span>
+                                <span>Communication</span>
+                                <span>Problem Solving</span>
                             </div>
                         </div>
-                    </div>
-                    <div class="project-info">
-                        <h3>Vitia System Health Dashboard</h3>
-                        <p>Dashboard developed to monitor service health, track endpoint status, and manage incidents.</p>
-                        <div class="tags"><span>JavaScript</span><span>SQL</span><span>HTML/CSS</span></div>
-                        <a href="#" class="project-link">View Project <span>↗</span></a>
-                    </div>
-                </article>
-            </div>
-        </section>
+                    </article>
 
-        <!-- SKILLS AND CONTACT -->
-        <section class="bottom-section section">
-            <div class="skills" id="skills">
-                <div class="section-heading">
-                    <div>
-                        <p class="eyebrow">MY TOOLKIT</p>
-                        <h2>Technical Skills</h2>
-                    </div>
-                </div>
+                    <article class="timeline-item reveal">
+                        <span class="timeline-dot"></span>
+                        <div class="timeline-card">
+                            <div class="meta">
+                                <span>University Dining Services</span>
+                                <span>Dining Services</span>
+                            </div>
+                            <h3>Dining Service Attendant – Clerical</h3>
+                            <p>Managed administrative records, Excel spreadsheets for inventory and sales tracking, cash reconciliation, and financial documentation. Supported daily operations by verifying totals, organizing records, and assisting staff with clerical needs.</p>
+                            <div class="tags">
+                                <span>Microsoft Excel</span>
+                                <span>Record Management</span>
+                                <span>Data Entry</span>
+                                <span>Attention to Detail</span>
+                            </div>
+                        </div>
+                    </article>
 
-                <div class="skill-grid">
-                    <div class="skill-card"><strong class="java">♨</strong><span>Java</span></div>
-                    <div class="skill-card"><strong class="cpp">C++</strong><span>C++</span></div>
-                    <div class="skill-card"><strong class="python">Py</strong><span>Python</span></div>
-                    <div class="skill-card"><strong class="sql">SQL</strong><span>SQL</span></div>
-                    <div class="skill-card"><strong class="javascript">JS</strong><span>JavaScript</span></div>
-                    <div class="skill-card"><strong class="react">⚛</strong><span>React</span></div>
-                </div>
-            </div>
+                    <article class="timeline-item reveal">
+                        <span class="timeline-dot"></span>
+                        <div class="timeline-card">
+                            <div class="meta">
+                                <span>University Dining Services</span>
+                                <span>Dining Services</span>
+                            </div>
+                            <h3>Dining Service Attendant</h3>
+                            <p>Supported daily store operations by assisting customers, answering product questions, managing inventory, restocking merchandise, and maintaining an organized retail environment. Resolved customer concerns and supported efficient service during busy periods.</p>
+                            <div class="tags">
+                                <span>Customer Service</span>
+                                <span>Inventory Management</span>
+                                <span>Organization</span>
+                                <span>Teamwork</span>
+                            </div>
+                        </div>
+                    </article>
 
-            <div class="connect" id="contact">
-                <p class="eyebrow">LET'S WORK TOGETHER</p>
-                <h2>Let's Connect<span class="gradient-text">.</span></h2>
-                <p>Have a question, an opportunity, or an idea? I'd love to hear from you.</p>
-
-                <a href="mailto:nakthar@udmercy.edu" class="button outline-button contact-button">
-                    Get in Touch <span>→</span>
-                </a>
-
-                <div class="social-links">
-                    <a href="https://github.com/yourusername" aria-label="GitHub" target="_blank" rel="noreferrer">GH</a>
-                    <a href="https://linkedin.com/in/yourusername" aria-label="LinkedIn" target="_blank" rel="noreferrer">in</a>
-                    <a href="mailto:nakthar@udmercy.edu" aria-label="Email">✉</a>
                 </div>
             </div>
         </section>
+
+        <!-- ORGANIZATION -->
+        <section class="bottom-section section" id="organization">
+            <div class="organization-container">
+                <p class="eyebrow">CAMPUS & COMMUNITY</p>
+                <h2>Organizations & Involvement</h2>
+
+                <div class="organization-grid">
+
+                    <div class="organization-card">
+                        <h3>Society of Women Engineers (SWE)</h3>
+                        <p>
+                            A professional community focused on supporting women
+                            in engineering and technology through professional
+                            development, networking, mentorship, and career growth.
+                        </p>
+                    </div>
+
+                    <div class="organization-card">
+                        <h3>First-Generation Student Community</h3>
+                        <p>
+                            Engaging with a community that encourages academic
+                            growth, student connection, and access to resources
+                            that support success throughout the college experience.
+                        </p>
+                    </div>
+
+                    <div class="organization-card">
+                        <h3>TRIO Student Support Services</h3>
+                        <p>
+                            A student support program focused on academic
+                            achievement, personal development, and access to
+                            resources that help students navigate higher education.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ACHIEVEMENTS -->
+        <section class="bottom-section section" id="achievements">
+            <div class="achievements-container">
+
+                <p class="eyebrow">MILESTONES & RECOGNITION</p>
+
+                <div class="achievements-header">
+                    <h2>Achievements & Recognition</h2>
+                    <button class="text-link" id="toggleAchievements">View More →</button>
+                </div>
+
+                <div class="achievements-grid">
+
+                    <div class="achievement-card">
+                        <h3>Dean's List</h3>
+                        <p>
+                            Recognized for academic achievement and consistent
+                            performance throughout my studies at the University
+                            of Detroit Mercy.
+                        </p>
+                    </div>
+
+                    <div class="achievement-card">
+                        <h3>Full Scholarship Recipient</h3>
+                        <p>
+                            Awarded a full scholarship in recognition of my
+                            academic background and potential, supporting my
+                            continued education.
+                        </p>
+                    </div>
+
+                    <div class="achievement-card">
+                        <h3>Academic Performance</h3>
+                        <p>
+                            Maintained a 3.74 cumulative GPA while pursuing a
+                            Computer Science degree and developing technical
+                            skills through academic and independent projects.
+                        </p>
+                    </div>
+
+                    <div class="achievement-card achievement-hidden">
+                        <h3>Research Symposium Presentation</h3>
+                        <p>
+                            Collaborated with a four-member research team to
+                            investigate the relationship between leaf pigmentation
+                            and stomatal openness in green and purple bean leaves,
+                            presenting our findings at a research symposium.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="bottom-section section" id="contact">
+            <div class="connect contact-container">
+
+                <div class="contact-heading">
+                    <h2>Let's <span class="gradient-text">Connect.</span></h2>
+                    <p>
+                        Interested in working together, discussing an opportunity,
+                        or just saying hello? Send me a message!
+                    </p>
+                </div>
+
+                <div class="contact-layout">
+
+                    <!-- CONTACT INFORMATION -->
+                    <div class="contact-info">
+                        <h3>Get in Touch</h3>
+                        <p>
+                            I'm always open to discussing software development,
+                            internship opportunities, projects, and new ideas.
+                        </p>
+
+                        <a href="mailto:nakthar@udmercy.edu" class="contact-method">
+                            <span class="contact-icon">✉</span>
+                            <span>
+                                <small>Email Me</small>
+                                <strong>nakthar@udmercy.edu</strong>
+                            </span>
+                        </a>
+
+                        <a href="https://github.com/yourusername"
+                        class="contact-method"
+                        target="_blank"
+                        rel="noreferrer">
+                            <span class="contact-icon">GH</span>
+                            <span>
+                                <small>GitHub</small>
+                                <strong>Explore My Projects ↗</strong>
+                            </span>
+                        </a>
+
+                        <a href="https://linkedin.com/in/yourusername"
+                        class="contact-method"
+                        target="_blank"
+                        rel="noreferrer">
+                            <span class="contact-icon">in</span>
+                            <span>
+                                <small>LinkedIn</small>
+                                <strong>Connect Professionally ↗</strong>
+                            </span>
+                        </a>
+                    </div>
+
+                    <!-- MESSAGE FORM -->
+                    <form class="contact-form" id="contactForm">
+                        <h3>Send Me a Message</h3>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactName">Your Name</label>
+                                <input
+                                    type="text"
+                                    id="contactName"
+                                    name="name"
+                                    placeholder="Enter your name"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactEmail">Your Email</label>
+                                <input
+                                    type="email"
+                                    id="contactEmail"
+                                    name="email"
+                                    placeholder="you@example.com"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactSubject">Subject</label>
+                            <input
+                                type="text"
+                                id="contactSubject"
+                                name="subject"
+                                placeholder="What would you like to discuss?"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea
+                                id="contactMessage"
+                                name="message"
+                                rows="5"
+                                placeholder="Write your message here..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <button type="submit" class="button primary-button send-button">
+                            Send Message <span>→</span>
+                        </button>
+
+                        <p class="form-note">
+                            Your email application will open with your message ready to send.
+                        </p>
+                    </form>
+
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer class="footer">

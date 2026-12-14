@@ -1,0 +1,337 @@
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    /* =========================
+       ACTIVE NAVIGATION ON SCROLL
+    ========================= */
+
+    const navLinks = document.querySelectorAll(".nav-links a");
+    const header = document.querySelector(".header");
+
+    const sections = document.querySelectorAll(
+        "#home, #about, #skills, #projects, #challenges, #experience, #organization, #achievements, #contact"
+    );
+
+    function updateActiveTab() {
+        if (!header || !sections.length) return;
+
+        const headerHeight = header.offsetHeight;
+        const scrollPosition = window.scrollY + headerHeight + 100;
+
+        let currentSection = sections[0].id;
+
+        sections.forEach(section => {
+            if (section.offsetTop <= scrollPosition) {
+                currentSection = section.id;
+            }
+        });
+
+        navLinks.forEach(link => {
+            const isActive =
+                link.getAttribute("href") === `#${currentSection}`;
+
+            link.classList.toggle("active", isActive);
+        });
+    }
+
+    window.addEventListener("scroll", updateActiveTab, {
+        passive: true
+    });
+
+    window.addEventListener("resize", updateActiveTab);
+
+    updateActiveTab();
+
+
+    /* =========================
+       MOBILE NAVIGATION
+    ========================= */
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navMenu = document.querySelector(".nav-links");
+
+    if (menuToggle && navMenu) {
+
+        menuToggle.addEventListener("click", () => {
+            const isOpen = navMenu.classList.toggle("open");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+        });
+
+        // Close menu after selecting a navigation link
+        navLinks.forEach(link => {
+            link.addEventListener("click", () => {
+                navMenu.classList.remove("open");
+                menuToggle.setAttribute("aria-expanded", "false");
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener("click", event => {
+            if (
+                !menuToggle.contains(event.target) &&
+                !navMenu.contains(event.target)
+            ) {
+                navMenu.classList.remove("open");
+                menuToggle.setAttribute("aria-expanded", "false");
+            }
+        });
+    }
+
+
+    /* =========================
+       VIEW MORE - SKILLS
+    ========================= */
+
+    const skillsButton = document.getElementById("toggleSkills");
+    const extraSkills = document.querySelectorAll(".skill-hidden");
+
+    extraSkills.forEach(card => {
+        card.hidden = true;
+    });
+
+    if (skillsButton) {
+        skillsButton.dataset.expanded = "false";
+
+        skillsButton.addEventListener("click", () => {
+            const isExpanded =
+                skillsButton.dataset.expanded !== "true";
+
+            extraSkills.forEach(card => {
+                card.hidden = !isExpanded;
+            });
+
+            skillsButton.dataset.expanded = String(isExpanded);
+
+            skillsButton.textContent = isExpanded
+                ? "View Less ↑"
+                : "View More →";
+        });
+    }
+
+
+    /* =========================
+       VIEW MORE - PROJECTS
+    ========================= */
+
+    const projectsButton = document.getElementById("toggleProjects");
+
+    const extraProjects = document.querySelectorAll(
+        ".project-card[project-hidden]"
+    );
+
+    extraProjects.forEach(card => {
+        card.hidden = true;
+    });
+
+    if (projectsButton) {
+        projectsButton.dataset.expanded = "false";
+
+        projectsButton.addEventListener("click", () => {
+            const isExpanded =
+                projectsButton.dataset.expanded !== "true";
+
+            extraProjects.forEach(card => {
+                card.hidden = !isExpanded;
+            });
+
+            projectsButton.dataset.expanded = String(isExpanded);
+
+            projectsButton.textContent = isExpanded
+                ? "View Less ↑"
+                : "View More →";
+        });
+    }
+
+    // =========================
+    // VIEW MORE - ACHIEVEMENTS
+    // =========================    
+    const achievementsButton = document.getElementById("toggleAchievements");
+
+    const extraAchievements = document.querySelectorAll(
+        ".achievement-card.achievement-hidden"
+    );
+
+    extraAchievements.forEach(card => {
+        card.hidden = true;
+    });
+
+    if (achievementsButton) {
+        achievementsButton.dataset.expanded = "false";
+
+        achievementsButton.addEventListener("click", () => {
+            const isExpanded =
+                achievementsButton.dataset.expanded !== "true";
+
+            extraAchievements.forEach(card => {
+                card.hidden = !isExpanded;
+            });
+
+            achievementsButton.dataset.expanded = String(isExpanded);
+
+            achievementsButton.textContent = isExpanded
+                ? "View Less ↑"
+                : "View More →";
+        });
+    }
+
+
+
+    /* =========================
+       CONTACT FORM
+    ========================= */
+
+    const contactForm = document.getElementById("contactForm");
+
+    if (contactForm) {
+
+        contactForm.addEventListener("submit", event => {
+            event.preventDefault();
+
+            const name = document
+                .getElementById("contactName")
+                .value.trim();
+
+            const email = document
+                .getElementById("contactEmail")
+                .value.trim();
+
+            const subject = document
+                .getElementById("contactSubject")
+                .value.trim();
+
+            const message = document
+                .getElementById("contactMessage")
+                .value.trim();
+
+            const recipient = "nakthar@udmercy.edu";
+
+            const emailSubject = encodeURIComponent(subject);
+
+            const emailBody = encodeURIComponent(
+                `Hello Nasrin,\n\n${message}\n\nBest regards,\n${name}\n${email}`
+            );
+
+            window.location.href =
+                `mailto:${recipient}?subject=${emailSubject}&body=${emailBody}`;
+        });
+    }
+
+});
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    /* =====================================
+       FOOTER YEAR
+    ===================================== */
+
+    const yearElement = document.getElementById("year");
+
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
+
+
+    
+/* =====================================
+   ONE-TIME SCROLL REVEAL ANIMATIONS
+===================================== */
+
+const revealSelectors = [
+    ".exploring-tags",
+    ".about-description",
+    ".stat-card",
+    ".section-heading",
+    ".section-title",
+    ".skill:not(.skill-hidden)",
+    ".project-card:not([project-hidden])",
+    ".challenge-card",
+    ".timeline-item",
+    ".heading.reveal",
+    ".organization-card",
+    ".achievement-card",
+    ".contact-heading",
+    ".contact-info",
+    ".contact-form"
+];
+
+const revealElements = document.querySelectorAll(
+    revealSelectors.join(", ")
+);
+
+const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+    revealElements.forEach(element => {
+        element.classList.add("is-visible");
+    });
+} else {
+    const revealObserver = new IntersectionObserver(
+        entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+
+                    // Stop observing after the first appearance.
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        },
+        {
+            threshold: 0.08,
+            rootMargin: "0px 0px -20px 0px"
+        }
+    );
+
+    revealElements.forEach(element => {
+        element.classList.add("reveal-on-scroll");
+        revealObserver.observe(element);
+    });
+}
+
+
+    /* =====================================
+       ENGINEERING CHALLENGES
+       EXPAND / COLLAPSE DETAILS
+    ===================================== */
+
+    const challengeCards = document.querySelectorAll(".challenge-card");
+
+    challengeCards.forEach(card => {
+        const details = card.querySelectorAll(".challenge-part");
+
+        if (!details.length) return;
+
+        const toggleButton = document.createElement("button");
+
+        toggleButton.type = "button";
+        toggleButton.className = "challenge-toggle";
+        toggleButton.textContent = "Hide Details −";
+        toggleButton.setAttribute("aria-expanded", "true");
+
+        // Insert the button before the challenge details
+        details[0].before(toggleButton);
+
+        toggleButton.addEventListener("click", () => {
+            const isExpanded =
+                toggleButton.getAttribute("aria-expanded") === "true";
+
+            details.forEach(detail => {
+                detail.hidden = isExpanded;
+            });
+
+            toggleButton.setAttribute(
+                "aria-expanded",
+                String(!isExpanded)
+            );
+
+            toggleButton.textContent = isExpanded
+                ? "Show Details +"
+                : "Hide Details −";
+        });
+    });
+
+});
