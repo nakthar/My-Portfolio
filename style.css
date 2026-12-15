@@ -3775,3 +3775,34 @@ main,
     }
 }
 
+/* =========================
+   PROJECT GITHUB LINKS
+========================= */
+
+.project-github {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 18px;
+
+    color: var(--cyan);
+    font-family: var(--font-heading);
+    font-size: .85rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: color .25s ease, gap .25s ease;
+}
+
+.project-github span {
+    transition: transform .25s ease;
+}
+
+.project-github:hover {
+    color: var(--white);
+    gap: 11px;
+}
+
+.project-github:hover span {
+    transform: translate(2px, -2px);
+}
