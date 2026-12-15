@@ -1790,7 +1790,6 @@ main,
 }
 
 .marketplace-art,
-.stocks-art,
 .data-circle {
     width: 95px;
     height: 95px;
@@ -1802,10 +1801,6 @@ main,
     font-size: 36px;
     font-weight: 700;
     box-shadow: 0 0 30px rgba(69, 217, 245, 0.2);
-}
-
-.stocks-art {
-    font-size: 52px;
 }
 
 .data-art {
@@ -3274,151 +3269,399 @@ main,
    01. VITIA — SYSTEM HEALTH DASHBOARD
    Style: Miniature SaaS dashboard
 ===================================================== */
-
-.dashboard-image {
-    background:
-        radial-gradient(ellipse at 80% 80%, rgba(33,150,255,.2), transparent 55%),
-        linear-gradient(135deg, #061326, #102b4b);
-}
-
 .dashboard-art {
-    width: 60%;
-    height: 105px;
-    border: 1px solid rgba(69,217,245,.45);
+    width: 300px;
+    height: 110px;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(70, 181, 255, .4);
     border-radius: 8px;
-    background: #08182c;
-    box-shadow: 0 12px 30px rgba(0,0,0,.35),
-                0 0 22px rgba(44,169,255,.15);
-    transform: perspective(600px) rotateY(-8deg);
+    background: linear-gradient(145deg, #0c1d35, #07101f);
+    box-shadow: 0 0 18px rgba(70, 181, 255, .12);
+    margin-top: 25px;
 }
+
+/* Sidebar */
 
 .dashboard-sidebar {
-    width: 17%;
-    background:
-        linear-gradient(180deg, #173b5d, #0c2038);
+    width: 27px;
+    height: 100%;
+    flex-shrink: 0;
+    background: #102b48;
+    border-right: 1px solid rgba(70, 181, 255, .2);
+    position: relative;
 }
+
+.dashboard-sidebar::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 7px;
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    background: #46b5ff;
+    box-shadow: 0 0 9px rgba(70, 181, 255, .6);
+}
+
+.dashboard-sidebar::after {
+    content: "";
+    position: absolute;
+    top: 36px;
+    left: 7px;
+    width: 12px;
+    height: 3px;
+    background: #42617f;
+    box-shadow:
+        0 12px #42617f,
+        0 24px #42617f,
+        0 36px #42617f;
+}
+
+/* Main dashboard area */
 
 .dashboard-content {
-    padding: 10px;
+    flex: 1;
+    padding: 11px;
+    position: relative;
 }
+
+/* Heading */
 
 .dashboard-heading {
-    width: 48%;
+    width: 55px;
     height: 5px;
-    background: linear-gradient(90deg, #45d9f5, #398cff);
+    border-radius: 4px;
+    background: #80cfff;
+    margin-bottom: 12px;
+    box-shadow: 0 0 6px rgba(70, 181, 255, .3);
 }
 
+.dashboard-heading::after {
+    content: "";
+    position: absolute;
+    top: 11px;
+    right: 11px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #39d98a;
+    box-shadow: 0 0 8px rgba(57, 217, 138, .8);
+    animation: dashboardPulse 1.8s ease-in-out infinite;
+}
+
+/* Chart */
+
 .dashboard-chart {
-    height: 42px;
+    height: 43px;
+    display: flex;
+    align-items: end;
+    gap: 7px;
+    padding: 0 7px 3px;
+    border-bottom: 1px solid rgba(70, 181, 255, .2);
 }
 
 .dashboard-chart i {
-    border-radius: 2px 2px 0 0;
-    box-shadow: 0 0 8px rgba(69,217,245,.25);
+    display: block;
+    width: 9px;
+    height: var(--bar-height, 50%);
+    border-radius: 3px 3px 0 0;
+    background: linear-gradient(to top, #287de5, #46c8ff);
+    box-shadow: 0 0 7px rgba(70, 181, 255, .2);
+    transform-origin: bottom;
+    animation: dashboardBars 2.2s ease-in-out infinite alternate;
 }
 
-.dashboard-lines {
-    width: 90%;
-    height: 4px;
-    background: linear-gradient(90deg, rgba(69,217,245,.35), transparent);
+.dashboard-chart i:nth-child(1) {
+    --bar-height: 40%;
+    animation-delay: 0s;
 }
+
+.dashboard-chart i:nth-child(2) {
+    --bar-height: 70%;
+    animation-delay: .2s;
+}
+
+.dashboard-chart i:nth-child(3) {
+    --bar-height: 50%;
+    animation-delay: .4s;
+}
+
+.dashboard-chart i:nth-child(4) {
+    --bar-height: 85%;
+    animation-delay: .6s;
+}
+
+.dashboard-chart i:nth-child(5) {
+    --bar-height: 60%;
+    animation-delay: .8s;
+}
+
+.dashboard-chart i:nth-child(6) {
+    --bar-height: 95%;
+    animation-delay: 1s;
+}
+
+/* Activity lines */
+
+.dashboard-lines {
+    width: 75%;
+    height: 3px;
+    margin-top: 9px;
+    border-radius: 4px;
+    background: #294765;
+    box-shadow:
+        0 7px #1c3854,
+        0 14px #1c3854;
+    animation: dashboardActivity 2s ease-in-out infinite alternate;
+}
+
+/* Animations */
+
+@keyframes dashboardBars {
+    from {
+        transform: scaleY(.55);
+        opacity: .65;
+    }
+    to {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+}
+
+@keyframes dashboardPulse {
+    0%, 100% {
+        opacity: .5;
+        box-shadow: 0 0 3px rgba(57, 217, 138, .4);
+    }
+    50% {
+        opacity: 1;
+        box-shadow: 0 0 10px rgba(57, 217, 138, .9);
+    }
+}
+
+@keyframes dashboardActivity {
+    from {
+        opacity: .45;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(5px);
+    }
+}
+
 
 /* =====================================================
    02. CUSTOMER SEGMENTATION
    Style: Data visualization / analytics
 ===================================================== */
 
-.data-image {
-    background:
-        radial-gradient(circle at 50% 50%, rgba(75,105,255,.24), transparent 65%),
-        linear-gradient(135deg, #10152e, #172b50);
+.data-art {
+    width: 180px;
+    height: 100px;
+    margin-top: 20px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
 }
 
-.data-art {
-    position: relative;
-    width: 190px;
-    height: 115px;
-    display: flex;
-    align-items: end;
-    justify-content: center;
-}
+/* Animated data bars */
 
 .data-bars {
-    position: absolute;
-    left: 5%;
-    bottom: 10px;
-    width: 90%;
     height: 65px;
-    gap: 10px;
-    padding: 0 8px;
-    border-bottom: 1px solid rgba(120,170,255,.4);
+    display: flex;
+    align-items: end;
+    gap: 7px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(69, 217, 245, .35);
 }
 
 .data-bars i {
-    border-radius: 4px 4px 0 0;
-    background: linear-gradient(180deg, #a68aff, #398cff);
-    box-shadow: 0 0 12px rgba(120,115,255,.35);
+    display: block;
+    width: 12px;
+    height: var(--bar-height);
+    border-radius: 3px 3px 0 0;
+
+    background: linear-gradient(
+        to top,
+        #5265db,
+        #45d9f5
+    );
+
+    box-shadow: 0 0 9px rgba(69, 217, 245, .3);
+
+    transform-origin: bottom;
+    animation: dataBarRise 1.8s ease-in-out infinite alternate;
 }
 
-.data-circle {
-    width: 53px;
-    height: 53px;
-    position: relative;
-    z-index: 2;
-    border: 3px solid #a68aff;
-    border-right-color: #45d9f5;
-    border-bottom-color: #398cff;
-    border-radius: 50%;
-    background: #101d3c;
-    color: white;
-    font-size: .57rem;
-    box-shadow: 0 0 20px rgba(120,115,255,.35);
+.data-bars i:nth-child(1) {
+    --bar-height: 35%;
+    animation-delay: .1s;
 }
+
+.data-bars i:nth-child(2) {
+    --bar-height: 65%;
+    animation-delay: .3s;
+}
+
+.data-bars i:nth-child(3) {
+    --bar-height: 45%;
+    animation-delay: .5s;
+}
+
+.data-bars i:nth-child(4) {
+    --bar-height: 90%;
+    animation-delay: .7s;
+}
+
+.data-bars i:nth-child(5) {
+    --bar-height: 75%;
+    animation-delay: .9s;
+}
+
+/* Data circle */
+
+.data-circle {
+    width: 58px;
+    height: 58px;
+    border: 2px solid #9274ff;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #b7a5ff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    background: radial-gradient(
+        circle,
+        rgba(146, 116, 255, .2),
+        rgba(146, 116, 255, .03)
+    );
+
+    box-shadow:
+        0 0 10px rgba(146, 116, 255, .25),
+        inset 0 0 10px rgba(146, 116, 255, .1);
+
+    animation: dataPulse 2.5s ease-in-out infinite;
+}
+
+/* Animations */
+
+@keyframes dataBarRise {
+    from {
+        transform: scaleY(.65);
+        opacity: .65;
+    }
+    to {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+}
+
+@keyframes dataPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 8px rgba(146, 116, 255, .2);
+    }
+    50% {
+        transform: scale(1.08);
+        box-shadow: 0 0 16px rgba(146, 116, 255, .5);
+    }
+}
+
 
 /* =====================================================
    03. GRAVITY MAZE
-   Style: Isometric 3D puzzle game
+   Style: Neon Puzzle Maze
 ===================================================== */
 
-.maze-image {
-    background:
-        radial-gradient(ellipse at 50% 60%, rgba(145,78,255,.38), transparent 65%),
-        linear-gradient(135deg, #080e28, #191541);
-}
+
+
+/* =====================================================
+   GRAVITY MAZE
+   Style: Glowing 2D Puzzle Maze
+===================================================== */
 
 .maze-art {
-    width: 185px;
-    height: 110px;
-    transform: perspective(350px) rotateX(48deg) rotateZ(-32deg);
+    width: 220px;
+    height: 125px;
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
 }
 
-.maze-square {
-    border-width: 3px;
-    border-radius: 3px;
-    box-shadow: 0 0 15px rgba(142,92,255,.7);
+.maze-board {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
 }
 
-.square-one {
-    width: 125px;
-    height: 85px;
+/* Maze background */
+.maze-image {
+    background:
+        radial-gradient(
+            ellipse at 50% 55%,
+            rgba(69, 217, 245, .22),
+            transparent 68%
+        ),
+        linear-gradient(
+            135deg,
+            #102b35,
+            #174653 55%,
+            #0b1929
+        );
 }
 
-.square-two {
-    width: 87px;
-    height: 58px;
+/* Bright interconnected maze walls */
+.maze-walls {
+    fill: none;
+    stroke: #63e5e2;
+    stroke-width: 3;
+    stroke-linecap: square;
+    stroke-linejoin: bevel;
+    filter: url(#mazeGlow);
+    opacity: .95;
 }
 
-.square-three {
-    width: 48px;
-    height: 32px;
+/* Glowing destination */
+.maze-goal {
+    fill: #45d9f5;
+    filter: drop-shadow(0 0 5px #45d9f5);
+    animation: mazeGoalGlow 1.5s ease-in-out infinite alternate;
 }
 
-.maze-center {
-    width: 12px;
-    height: 12px;
-    background: #fff;
-    box-shadow: 0 0 20px 7px #a45cff;
+/* Moving red ball */
+.maze-ball {
+    fill: #ff5577;
+    filter: drop-shadow(0 0 5px #ff5577);
 }
+
+/* Goal pulse */
+@keyframes mazeGoalGlow {
+    from {
+        opacity: .65;
+        r: 3;
+    }
+
+    to {
+        opacity: 1;
+        r: 5;
+    }
+}
+
+
+
+
 
 /* =====================================================
    04. INFINITY MARKETPLACE
@@ -3427,36 +3670,183 @@ main,
 
 .marketplace-image {
     background:
-        radial-gradient(ellipse at 50% 100%, rgba(69,217,245,.22), transparent 65%),
-        linear-gradient(135deg, #08152b, #15345a);
+        radial-gradient(circle at center, rgba(69, 217, 245, .13), transparent 60%),
+        linear-gradient(135deg, #101b32, #090d1c);
+    position: relative;
+    overflow: hidden;
 }
 
+/* Marketplace interface */
+
 .marketplace-art {
-    width: 21%;
-    height: 80px;
+    width: 300px;
+    height: 120px;
+    margin-top: 30px;
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    border: 1px solid rgba(69,217,245,.35);
-    border-radius: 8px;
-    background: rgba(5,16,34,.9);
-    color: #64eaff;
-    font: 3.5rem Georgia, serif;
-    text-shadow: 0 0 15px rgba(69,217,245,.7);
-    box-shadow: 0 10px 25px rgba(0,0,0,.3);
 }
 
-/* .marketplace-art::before,
-.marketplace-art::after {
-    content: "";
-    width: 30px;
-    height: 42px;
-    border: 1px solid rgba(69,217,245,.4);
-    border-radius: 5px;
-    background: linear-gradient(145deg, #1c4971, #0c203d);
-    box-shadow: inset 0 0 12px rgba(69,217,245,.12);
-} */
+.marketplace-window {
+    width: 155px;
+    height: 85px;
+    padding: 8px;
+    position: relative;
+    border: 1px solid rgba(69, 217, 245, .4);
+    border-radius: 8px;
+    background: linear-gradient(145deg, #102440, #080f20);
+    box-shadow: 0 0 15px rgba(69, 217, 245, .12);
+}
+
+/* Header */
+
+.marketplace-header {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 9px;
+}
+
+.marketplace-header span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #45d9f5;
+}
+
+.marketplace-header span:nth-child(2) {
+    background: #9857ff;
+}
+
+.marketplace-header span:nth-child(3) {
+    background: #39d98a;
+}
+
+/* Product cards */
+
+.marketplace-products {
+    display: flex;
+    gap: 7px;
+}
+
+.marketplace-product {
+    width: 38px;
+    height: 35px;
+    padding: 5px;
+    border: 1px solid rgba(69, 217, 245, .2);
+    border-radius: 4px;
+    background: rgba(69, 217, 245, .06);
+    animation: productAppear 3s ease-in-out infinite;
+}
+
+.marketplace-product:nth-child(2) {
+    animation-delay: .4s;
+}
+
+.marketplace-product:nth-child(3) {
+    animation-delay: .8s;
+}
+
+.marketplace-product i {
+    display: block;
+    width: 15px;
+    height: 13px;
+    margin: 0 auto 4px;
+    border-radius: 3px;
+    background: linear-gradient(135deg, #45d9f5, #398cff);
+}
+
+.marketplace-product:nth-child(2) i {
+    background: linear-gradient(135deg, #b18aff, #7854dc);
+}
+
+.marketplace-product:nth-child(3) i {
+    background: linear-gradient(135deg, #45d9f5, #39d98a);
+}
+
+.marketplace-product span {
+    display: block;
+    width: 80%;
+    height: 2px;
+    margin: auto;
+    border-radius: 3px;
+    background: #55718e;
+}
+
+/* Purchase confirmation */
+
+.marketplace-transaction {
+    position: absolute;
+    right: 8px;
+    bottom: 7px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.transaction-check {
+    width: 13px;
+    height: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #071b20;
+    background: #39d98a;
+    font-size: 9px;
+    font-weight: bold;
+    animation: transactionSuccess 2.5s ease-in-out infinite;
+}
+
+.transaction-line {
+    width: 27px;
+    height: 3px;
+    border-radius: 4px;
+    background: rgba(57, 217, 138, .5);
+}
+
+/* Shopping cart */
+
+.marketplace-cart {
+    position: absolute;
+    right: 0;
+    top: 34px;
+    font-size: 19px;
+    animation: cartMove 3s ease-in-out infinite;
+}
+
+/* Animations */
+
+@keyframes productAppear {
+    0%, 100% {
+        opacity: .65;
+        transform: translateY(2px);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-3px);
+    }
+}
+
+@keyframes transactionSuccess {
+    0%, 65%, 100% {
+        transform: scale(.85);
+        opacity: .65;
+    }
+    75% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+@keyframes cartMove {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(-9px);
+    }
+}
 
 /* =====================================================
    05. STOCKS WEB APPLICATION
@@ -3465,49 +3855,508 @@ main,
 
 .stocks-image {
     background:
-        radial-gradient(ellipse at 60% 80%, rgba(37,210,150,.2), transparent 60%),
-        linear-gradient(135deg, #071c25, #103a43);
+        linear-gradient(135deg, #101b32, #090d1c);
+    position: relative;
+    overflow: hidden;
 }
 
 .stocks-art {
-    width: 21%;
-    height: 83px;
+    width: 300px;
+    height: 110px;
+    margin-top: 20px;
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(68,222,173,.4);
-    border-radius: 7px;
-    background:
-        repeating-linear-gradient(0deg, transparent 0 17px, rgba(87,220,180,.09) 18px),
-        rgba(3,19,28,.94);
-    color: #58e9b6;
-    font-size: 3.8rem;
-    text-shadow: 0 0 15px rgba(88,233,182,.65);
-    box-shadow: 0 0 25px rgba(55,220,165,.12);
+
+    /* Remove decorative oval */
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
 }
+
+.stocks-art::before,
+.stocks-art::after,
+.stocks-image::before,
+.stocks-image::after {
+    content: none !important;
+    display: none !important;
+}
+
+.stocks-window {
+    width: 200px;
+    height: 101px;
+    padding: 8px 10px;
+
+    /* Remove dashboard card appearance */
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Window indicators */
+
+.stocks-header {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 7px;
+}
+
+.stocks-header span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #39d98a;
+}
+
+.stocks-header span:nth-child(2) {
+    background: #45d9f5;
+}
+
+.stocks-header span:nth-child(3) {
+    background: #8b9bad;
+}
+
+/* Portfolio balance */
+
+.stocks-price {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 3px;
+}
+
+.price-value {
+    color: #e5f5ed;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.price-change {
+    color: #39d98a;
+    font-size: 8px;
+    font-weight: 700;
+    animation: stockPricePulse 2s ease-in-out infinite;
+}
+
+/* Stock chart */
+
+.stocks-chart {
+    height: 36px;
+    border-bottom: 1px solid rgba(57, 217, 138, .18);
+}
+
+.stocks-chart svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.stock-chart-line {
+    fill: none;
+    stroke: #39d98a;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    stroke-dasharray: 250;
+    stroke-dashoffset: 250;
+
+    filter: drop-shadow(0 0 4px rgba(57, 217, 138, .6));
+
+    animation: stockLineDraw 3s ease-in-out infinite;
+}
+
+/* Portfolio information lines */
+
+.stocks-portfolio {
+    display: flex;
+    gap: 6px;
+    margin-top: 7px;
+}
+
+.stocks-portfolio span {
+    height: 3px;
+    border-radius: 4px;
+    background: #294c40;
+    flex: 1;
+}
+
+.stocks-portfolio span:nth-child(2) {
+    background: #246d55;
+}
+
+.stocks-portfolio span:nth-child(3) {
+    background: #398f6c;
+}
+
+/* Animations */
+
+@keyframes stockLineDraw {
+    0% {
+        stroke-dashoffset: 250;
+    }
+    65%, 100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes stockPricePulse {
+    0%, 100% {
+        opacity: .6;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* STOCK MARKET — BLENDED THUMBNAIL */
+
+.stocks-image .stocks-window {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.stocks-image .stocks-art {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.stocks-image .stocks-art::before,
+.stocks-image .stocks-art::after,
+.stocks-image::before,
+.stocks-image::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Subtle chart glow */
+.stocks-image .stock-chart-line {
+    filter: drop-shadow(0 0 5px rgba(57, 217, 138, .65));
+}
+
+
+
+
 
 /* =====================================================
    06. PIZZA COMPANY
    Style: Pizza customization / restaurant interface
 ===================================================== */
 
-.pizza-image {
-    background:
-        radial-gradient(circle at 50% 55%, rgba(255,166,75,.3), transparent 55%),
-        linear-gradient(135deg, #321b21, #62352f);
+/* INTERACTIVE PIZZA CUSTOMIZER */
+
+.interactive-pizza {
+    width: 230px;
+    height: 145px;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 5px;
 }
 
-.pizza-image .simple-art {
-    width: 100px;
-    height: 100px;
-    display: grid;
-    place-items: center;
-    border: 5px solid #e7b66d;
+.interactive-pizza .pizza {
+    flex-shrink: 0;
+    transition: transform .3s ease;
+    margin-top: 30px;
+}
+
+.interactive-pizza .pizza-type-label {
+    color: #e9b96b;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.pizza-choices {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.pizza-choices button {
+    padding: 4px 7px;
+    border: 1px solid rgba(245, 189, 98, .35);
+    border-radius: 12px;
+    background: rgba(245, 189, 98, .08);
+    color: #e9c58b;
+    font-family: var(--font-body);
+    font-size: 8px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.pizza-choices button:hover,
+.pizza-choices button.active {
+    color: #17100a;
+    background: #f5bd62;
+    border-color: #f5bd62;
+}
+
+.interactive-toppings {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.interactive-toppings i {
+    position: absolute;
+    display: block;
+    transition: all .3s ease;
+}
+
+.interactive-pizza .pizza {
+    position: relative;
+    overflow: hidden;
+}
+
+.interactive-pizza .pizza {
+    animation: none;
+}
+
+.interactive-toppings i:nth-child(1) {
+    top: 15px;
+    left: 20px;
+}
+
+.interactive-toppings i:nth-child(2) {
+    top: 18px;
+    right: 17px;
+}
+
+.interactive-toppings i:nth-child(3) {
+    top: 39px;
+    left: 35px;
+}
+
+.interactive-toppings i:nth-child(4) {
+    bottom: 13px;
+    left: 17px;
+}
+
+.interactive-toppings i:nth-child(5) {
+    bottom: 15px;
+    right: 16px;
+}
+
+.interactive-toppings.pepperoni i {
+    width: 15px;
+    height: 15px;
     border-radius: 50%;
-    background: radial-gradient(circle, #e7a74e, #a94729);
-    font-size: 3.5rem;
-    box-shadow: 0 0 0 7px rgba(255,204,128,.12),
-                0 0 25px rgba(255,160,70,.35);
+    background: #c83e2b;
+    border: 2px solid #982c25;
+}
+
+.interactive-toppings.veggie i {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    background: #55a84f;
+    border: 1px solid #276c36;
+}
+
+.interactive-toppings.cheese i {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #ffe58a;
+    border: 2px solid #e6b94e;
+}
+
+.interactive-toppings.supreme i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #c83e2b;
+    border: 2px solid #982c25;
+}
+
+.interactive-toppings.supreme i:nth-child(even) {
+    background: #55a84f;
+    border-color: #276c36;
+}
+
+
+
+/* FIXED INTERACTIVE PIZZA */
+
+.interactive-pizza {
+    width: 100%;
+    height: 155px;
+    margin-top: 5px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5px;
+    background: transparent !important;
+}
+
+/* Pizza crust */
+
+.interactive-pizza .pizza {
+    width: 78px !important;
+    height: 78px !important;
+    min-width: 78px;
+    min-height: 78px;
+    flex-shrink: 0;
+    position: relative;
+    display: block;
+    border-radius: 50%;
+    border: 5px solid #e6a747;
+    background: #d99032;
+    box-shadow: 0 0 12px rgba(245, 189, 98, .2);
+    overflow: hidden;
+    animation: pizzaFloat 3s ease-in-out infinite;
+}
+
+/* Cheese */
+
+.interactive-pizza .pizza-cheese {
+    position: absolute;
+    inset: 4px;
+    z-index: 1;
+    border-radius: 50%;
+    background: #f6d56e;
+    border: 2px solid #d94e2c;
+}
+
+/* Toppings container */
+
+.interactive-toppings {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.interactive-toppings i {
+    position: absolute;
+    display: block;
+}
+
+/* Topping positions */
+
+.interactive-toppings i:nth-child(1) {
+    top: 12px;
+    left: 15px;
+}
+
+.interactive-toppings i:nth-child(2) {
+    top: 14px;
+    right: 14px;
+}
+
+.interactive-toppings i:nth-child(3) {
+    top: 30px;
+    left: 29px;
+}
+
+.interactive-toppings i:nth-child(4) {
+    bottom: 12px;
+    left: 14px;
+}
+
+.interactive-toppings i:nth-child(5) {
+    bottom: 12px;
+    right: 14px;
+}
+
+/* Pepperoni */
+
+.interactive-toppings.pepperoni i,
+.interactive-toppings.supreme i {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #c83e2b;
+    border: 2px solid #982c25;
+}
+
+/* Veggie */
+
+.interactive-toppings.veggie i {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    background: #55a84f;
+    border: 1px solid #276c36;
+}
+
+/* Cheese */
+
+.interactive-toppings.cheese i {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #ffe58a;
+    border: 2px solid #e6b94e;
+}
+
+/* Supreme */
+
+.interactive-toppings.supreme i:nth-child(even) {
+    background: #55a84f;
+    border-color: #276c36;
+}
+
+/* Pizza name */
+
+.interactive-pizza .pizza-type-label {
+    position: static;
+    color: #e9b96b;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+/* Choices */
+
+.interactive-pizza .pizza-choices {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    width: 100%;
+}
+
+.interactive-pizza .pizza-choices button {
+    padding: 5px 8px;
+    border: 1px solid rgba(245, 189, 98, .35);
+    border-radius: 14px;
+    background: rgba(245, 189, 98, .08);
+    color: #e9c58b;
+    font-family: var(--font-body);
+    font-size: 8px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.interactive-pizza .pizza-choices button:hover,
+.interactive-pizza .pizza-choices button.active {
+    color: #17100a;
+    background: #f5bd62;
+    border-color: #f5bd62;
+}
+
+@keyframes pizzaFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+    50% {
+        transform: translateY(-3px) rotate(-3deg);
+    }
 }
 
 /* =====================================================
@@ -3515,45 +4364,129 @@ main,
    Style: Interactive word game
 ===================================================== */
 
-.hangman-image {
-    background:
-        radial-gradient(ellipse at 50% 60%, rgba(157,108,255,.25), transparent 65%),
-        linear-gradient(135deg, #11152e, #29204d);
+.hangman-art {
+    width: 100px;
+    height: 100px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.hangman-image .simple-art {
-    width: 105px;
-    height: 80px;
-    display: grid;
-    place-items: center;
-    border: 1px solid rgba(180,148,255,.4);
-    border-radius: 10px;
-    background: rgba(12,14,37,.9);
-    color: #c4aaff;
-    font: 4rem Georgia, serif;
-    text-shadow: 0 0 18px rgba(177,139,255,.8);
-    box-shadow: 0 0 25px rgba(155,110,255,.18);
-}
+/* Gallows */
 
-.bank-art {
-    width: 155px;
-    height: 105px;
-    border: 1px solid rgba(239,204,146,.8);
+.gallows span {
+    position: absolute;
+    background: #45d9f5;
     border-radius: 3px;
-    background: linear-gradient(145deg, rgba(25,31,43,.94), rgba(57,43,32,.94));
-    color: #f1d5a3;
-    box-shadow: 0 0 28px rgba(228,178,105,.3),
-                inset 0 0 18px rgba(239,204,146,.1);
+    box-shadow: 0 0 7px rgba(69, 217, 245, .35);
 }
 
-.bank-art span {
-    font: 3.2rem Georgia, serif;
-    text-shadow: 0 0 15px rgba(238,195,127,.5);
+.gallows-top {
+    width: 48px;
+    height: 3px;
+    top: 13px;
+    left: 23px;
 }
 
-.bank-art small {
-    font-size: .5rem;
+.gallows-side {
+    width: 3px;
+    height: 75px;
+    top: 13px;
+    left: 23px;
 }
+
+.gallows-base {
+    width: 65px;
+    height: 3px;
+    bottom: 10px;
+    left: 8px;
+}
+
+.gallows-rope {
+    width: 3px;
+    height: 15px;
+    top: 16px;
+    left: 68px;
+}
+
+/* Hangman figure */
+
+.hangman-figure span {
+    position: absolute;
+    background: #b18aff;
+    border-radius: 3px;
+    opacity: 0;
+    box-shadow: 0 0 7px rgba(177, 138, 255, .4);
+}
+
+.hangman-head {
+    width: 17px;
+    height: 17px;
+    border: 3px solid #b18aff;
+    background: transparent !important;
+    border-radius: 50% !important;
+    top: 29px;
+    left: 61px;
+    animation: hangmanDraw .4s ease forwards .5s;
+}
+
+.hangman-body {
+    width: 3px;
+    height: 25px;
+    top: 49px;
+    left: 68px;
+    transform-origin: top;
+    animation: hangmanDraw .4s ease forwards .9s;
+}
+
+.hangman-arm {
+    width: 21px;
+    height: 3px;
+    top: 56px;
+}
+
+.hangman-arm.left {
+    left: 49px;
+    transform: rotate(-35deg);
+    animation: hangmanDraw .4s ease forwards 1.3s;
+}
+
+.hangman-arm.right {
+    left: 68px;
+    transform: rotate(35deg);
+    animation: hangmanDraw .4s ease forwards 1.7s;
+}
+
+.hangman-leg {
+    width: 21px;
+    height: 3px;
+    top: 73px;
+}
+
+.hangman-leg.left {
+    left: 49px;
+    transform: rotate(-45deg);
+    animation: hangmanDraw .4s ease forwards 2.1s;
+}
+
+.hangman-leg.right {
+    left: 68px;
+    transform: rotate(45deg);
+    animation: hangmanDraw .4s ease forwards 2.5s;
+}
+
+/* Drawing animation */
+
+@keyframes hangmanDraw {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
 
 /* =====================================================
    09. BIKE SHARING DATABASE
@@ -3585,23 +4518,269 @@ main,
 ===================================================== */
 
 .weather-image {
-    background:
-        radial-gradient(circle at 70% 35%, rgba(255,206,113,.23), transparent 35%),
-        linear-gradient(135deg, #102745, #20517c);
+    background: linear-gradient(135deg, #101e34, #09101e);
+    position: relative;
+    overflow: hidden;
 }
 
-.weather-image .simple-art {
-    width: 100px;
-    height: 85px;
-    display: grid;
-    place-items: center;
-    border: 1px solid rgba(255,215,130,.45);
-    border-radius: 15px;
-    background: rgba(10,31,57,.85);
-    color: #ffdc91;
-    font-size: 3.6rem;
-    text-shadow: 0 0 20px rgba(255,201,94,.7);
-    box-shadow: 0 0 25px rgba(255,197,91,.15);
+.weather-image::before,
+.weather-image::after,
+.weather-art::before,
+.weather-art::after {
+    content: none !important;
+    display: none !important;
+}
+
+.weather-art {
+    width: 300px;
+    height: 130px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    position: relative;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Weather display */
+
+.weather-display {
+    width: 150px;
+    height: 93px;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    /* Blend into thumbnail background */
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Weather scene */
+
+.weather-scene {
+    width: 65px;
+    height: 65px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Sun */
+
+.weather-sun {
+    width: 28px;
+    height: 28px;
+    position: absolute;
+    top: 15px;
+    left: 17px;
+    border-radius: 50%;
+    background: #ffd166;
+    box-shadow: 0 0 13px rgba(255, 209, 102, .7);
+    animation: weatherSun 12s infinite;
+}
+
+/* Clouds */
+
+.weather-cloud {
+    position: absolute;
+    top: 20px;
+    left: 10px;
+    width: 45px;
+    height: 19px;
+    border-radius: 20px;
+    background: #a8c9df;
+    opacity: 0;
+    animation: weatherCloud 12s infinite;
+}
+
+.weather-cloud i {
+    position: absolute;
+    bottom: 8px;
+    border-radius: 50%;
+    background: #a8c9df;
+}
+
+.weather-cloud i:nth-child(1) {
+    width: 19px;
+    height: 19px;
+    left: 5px;
+}
+
+.weather-cloud i:nth-child(2) {
+    width: 24px;
+    height: 24px;
+    left: 15px;
+}
+
+.weather-cloud i:nth-child(3) {
+    width: 17px;
+    height: 17px;
+    right: 2px;
+}
+
+/* Rain */
+
+.weather-rain {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    animation: weatherRain 12s infinite;
+}
+
+.weather-rain i {
+    position: absolute;
+    top: 39px;
+    width: 3px;
+    height: 9px;
+    border-radius: 3px;
+    background: #45d9f5;
+    animation: rainDrop .6s linear infinite;
+}
+
+.weather-rain i:nth-child(1) { left: 17px; }
+.weather-rain i:nth-child(2) { left: 31px; animation-delay: .2s; }
+.weather-rain i:nth-child(3) { left: 45px; animation-delay: .4s; }
+
+/* Snow */
+
+.weather-snow {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    animation: weatherSnow 12s infinite;
+}
+
+.weather-snow i {
+    position: absolute;
+    top: 38px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: white;
+    animation: snowFall 1.5s ease-in-out infinite;
+}
+
+.weather-snow i:nth-child(1) { left: 15px; }
+.weather-snow i:nth-child(2) { left: 32px; animation-delay: .4s; }
+.weather-snow i:nth-child(3) { left: 48px; animation-delay: .8s; }
+
+/* Weather information */
+
+.weather-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.weather-temperature {
+    color: #eff8ff;
+    font-family: var(--font-heading);
+    font-size: 24px;
+}
+
+.weather-condition {
+    color: #45d9f5;
+    font-size: 7px;
+    letter-spacing: 1.5px;
+    animation: weatherCondition 12s steps(1) infinite;
+}
+
+/* Branding */
+
+.weather-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.weather-brand strong {
+    color: #a8eaff;
+    font-family: var(--font-heading);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.weather-brand span {
+    color: #7796b4;
+    font-size: 6px;
+    letter-spacing: 1px;
+}
+
+/* Automatic weather transitions */
+
+@keyframes weatherSun {
+    0%, 20% { opacity: 1; transform: scale(1); }
+    25%, 100% { opacity: 0; transform: scale(.6); }
+}
+
+@keyframes weatherCloud {
+    0%, 20% { opacity: 0; }
+    25%, 70% { opacity: 1; }
+    75%, 100% { opacity: 0; }
+}
+
+@keyframes weatherRain {
+    0%, 45% { opacity: 0; }
+    50%, 70% { opacity: 1; }
+    75%, 100% { opacity: 0; }
+}
+
+@keyframes weatherSnow {
+    0%, 70% { opacity: 0; }
+    75%, 95% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes rainDrop {
+    from { transform: translateY(-3px); }
+    to { transform: translateY(8px); }
+}
+
+@keyframes snowFall {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(12px); }
+}
+
+@keyframes weatherCondition {
+    0%, 24% { content: "SUNNY"; }
+    25%, 49% { content: "CLOUDY"; }
+    50%, 74% { content: "RAINY"; }
+    75%, 100% { content: "SNOWY"; }
+}
+
+/* WEATHER ICON — BLENDED BACKGROUND */
+
+.weather-image .weather-display {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+.weather-image .weather-scene {
+    overflow: visible;
+}
+
+.weather-image .weather-sun {
+    filter: drop-shadow(0 0 8px rgba(255, 209, 102, .5));
+}
+
+.weather-image .weather-info {
+    background: transparent;
+}
+
+/* Subtle atmospheric glow */
+.weather-image .weather-art {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
 }
 
 /* =====================================================
@@ -3629,24 +4808,197 @@ main,
    12. LIBRARY MANAGEMENT SYSTEM
    Style: Digital library interface
 ===================================================== */
-
 .library-image {
     background:
-        radial-gradient(ellipse at center, rgba(218,174,111,.22), transparent 65%),
-        linear-gradient(135deg, #292034, #59434b);
+        radial-gradient(ellipse at 50% 65%, rgba(210,151,91,.30), transparent 60%),
+        linear-gradient(135deg, #352725, #765044 55%, #171a2b);
+    position: relative;
+    overflow: hidden;
 }
 
-.library-image .simple-art {
-    width: 100px;
-    height: 85px;
-    display: grid;
-    place-items: center;
-    border: 1px solid rgba(240,204,151,.6);
-    border-radius: 8px;
-    background: linear-gradient(145deg, #49364a, #201d34);
-    color: #f1d5a3;
-    font: 3.8rem Georgia, serif;
-    box-shadow: 0 0 25px rgba(220,174,110,.2);
+.library-art {
+    width: 300px;
+    height: 130px;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Library window */
+
+.library-window {
+    width: 220px;
+    height: 105px;
+    padding: 10px 13px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(230,180,120,.4);
+    border-radius: 7px;
+    background: linear-gradient(145deg, rgba(55,39,39,.8), rgba(24,24,35,.85));
+    box-shadow: 0 0 20px rgba(210,151,91,.12);
+}
+
+/* Header */
+
+.library-header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 13px;
+}
+
+.library-header span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #e4b875;
+}
+
+.library-header span:nth-child(2) {
+    background: #c68d66;
+}
+
+.library-header span:nth-child(3) {
+    background: #9b9bc8;
+}
+
+.library-header small {
+    margin-left: auto;
+    color: #d8b995;
+    font-size: 6px;
+    letter-spacing: 1px;
+}
+
+/* Bookshelves */
+
+.library-shelf {
+    height: 25px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 5px;
+    border-bottom: 2px solid rgba(220,170,115,.55);
+    padding-bottom: 3px;
+}
+
+.library-shelf i {
+    width: 15px;
+    height: 20px;
+    border-radius: 2px 2px 0 0;
+    background: linear-gradient(90deg, #d69a60, #9b6347);
+    animation: libraryBookMove 3s ease-in-out infinite;
+}
+
+.library-shelf i:nth-child(2) {
+    height: 16px;
+    background: linear-gradient(90deg, #b18acb, #765b9c);
+    animation-delay: .3s;
+}
+
+.library-shelf i:nth-child(3) {
+    height: 22px;
+    background: linear-gradient(90deg, #e0bc77, #a77c48);
+    animation-delay: .6s;
+}
+
+.library-shelf i:nth-child(4) {
+    height: 18px;
+    background: linear-gradient(90deg, #85a8a0, #4d7770);
+    animation-delay: .9s;
+}
+
+.library-shelf i:nth-child(5) {
+    height: 21px;
+    background: linear-gradient(90deg, #c77d70, #88514c);
+    animation-delay: 1.2s;
+}
+
+/* Second shelf */
+
+.second-shelf {
+    margin-top: 7px;
+}
+
+.second-shelf i:nth-child(1) {
+    background: #b18acb;
+}
+
+.second-shelf i:nth-child(2) {
+    background: #d69a60;
+}
+
+.second-shelf i:nth-child(3) {
+    background: #668f89;
+}
+
+.second-shelf i:nth-child(4) {
+    background: #d2b36f;
+}
+
+/* Scanning animation */
+
+.library-scan {
+    position: absolute;
+    top: 29px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: rgba(255,207,143,.8);
+    box-shadow: 0 0 8px rgba(255,190,110,.7);
+    opacity: .6;
+    animation: libraryScanning 3s ease-in-out infinite;
+}
+
+/* Status */
+
+.library-status {
+    margin-top: 6px;
+    color: #d9b68c;
+    font-size: 6px;
+    letter-spacing: 1.3px;
+    text-align: center;
+}
+
+/* Animations */
+
+@keyframes libraryBookMove {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+@keyframes libraryScanning {
+    0%, 100% {
+        top: 29px;
+        opacity: .15;
+    }
+    50% {
+        top: 86px;
+        opacity: .8;
+    }
+}
+
+/* Wider bottom status area */
+
+.library-window {
+    height: 115px;
+    padding-bottom: 10px;
+}
+
+.library-status {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 8px;
+    padding: 5px 0;
+    text-align: center;
+    white-space: nowrap;
+    letter-spacing: 1.8px;
+    font-size: 7px;
 }
 
 /* =====================================================
@@ -3656,22 +5008,211 @@ main,
 
 .adventure-image {
     background:
-        radial-gradient(ellipse at 50% 70%, rgba(255,131,76,.25), transparent 65%),
-        linear-gradient(135deg, #24182c, #583247 55%, #151b30);
+        radial-gradient(ellipse at 50% 65%, rgba(241,177,92,.30), transparent 60%),
+        linear-gradient(135deg, #382b36, #61434a 55%, #171a2b);
+    position: relative;
+    overflow: hidden;
 }
 
-.adventure-image .simple-art {
-    width: 100px;
-    height: 85px;
-    display: grid;
-    place-items: center;
-    border: 1px solid rgba(255,182,117,.55);
-    border-radius: 12px;
-    background: linear-gradient(145deg, #543348, #211a35);
-    color: #ffc17e;
-    font-size: 3.8rem;
-    text-shadow: 0 0 20px rgba(255,145,76,.7);
-    box-shadow: 0 0 25px rgba(255,135,68,.2);
+.adventure-art {
+    width: 300px;
+    height: 135px;
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+/* Apartment floor plan */
+
+.apartment-layout {
+    width: 190px;
+    height: 95px;
+    position: relative;
+    border: 2px solid rgba(245,203,135,.7);
+    border-radius: 5px;
+    background: rgba(25,24,37,.75);
+    box-shadow: 0 0 18px rgba(241,177,92,.13);
+    overflow: hidden;
+}
+
+/* Rooms */
+
+.apartment-room {
+    position: absolute;
+    border: 1px solid rgba(245,203,135,.3);
+    background: rgba(210,151,91,.08);
+}
+
+.room-one {
+    width: 55%;
+    height: 48%;
+    top: 0;
+    left: 0;
+}
+
+.room-two {
+    width: 43%;
+    height: 48%;
+    top: 0;
+    right: 0;
+}
+
+.room-three {
+    width: 100%;
+    height: 50%;
+    bottom: 0;
+    left: 0;
+}
+
+/* Apartment walls */
+
+.apartment-wall {
+    position: absolute;
+    background: #d4a66e;
+}
+
+.wall-one {
+    width: 2px;
+    height: 48%;
+    left: 55%;
+    top: 0;
+}
+
+.wall-two {
+    width: 2px;
+    height: 50%;
+    left: 30%;
+    bottom: 0;
+}
+
+.wall-three {
+    height: 2px;
+    width: 30%;
+    left: 0;
+    top: 48%;
+}
+
+/* Player navigating the apartment */
+
+.apartment-player {
+    position: absolute;
+    z-index: 3;
+    left: 12%;
+    top: 18%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: transparent;
+    background: #45d9f5;
+    box-shadow: 0 0 10px rgba(69,217,245,.9);
+    animation: apartmentNavigation 6s ease-in-out infinite;
+}
+
+/* Collectible key */
+
+.apartment-key {
+    position: absolute;
+    z-index: 2;
+    top: 16%;
+    right: 18%;
+    color: #ffd166;
+    font-size: 19px;
+    text-shadow: 0 0 9px rgba(255,209,102,.8);
+    animation: keyGlow 1.5s ease-in-out infinite;
+}
+
+/* Exit door */
+
+.apartment-exit {
+    position: absolute;
+    z-index: 2;
+    right: 4px;
+    bottom: 4px;
+    width: 35px;
+    height: 28px;
+    border: 1px solid #39d98a;
+    border-radius: 3px;
+    background: rgba(57,217,138,.13);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: #39d98a;
+}
+
+.apartment-exit span {
+    font-size: 6px;
+    letter-spacing: .5px;
+}
+
+.apartment-exit i {
+    font-size: 10px;
+    font-style: normal;
+    animation: exitPulse 1.5s infinite;
+}
+
+/* Adventure label */
+
+.adventure-label {
+    color: #f0c58d;
+    font-size: 7px;
+    letter-spacing: 1.8px;
+    font-weight: 700;
+}
+
+/* Animations */
+
+@keyframes apartmentNavigation {
+    0% {
+        left: 12%;
+        top: 18%;
+    }
+    20% {
+        left: 12%;
+        top: 72%;
+    }
+    40% {
+        left: 42%;
+        top: 72%;
+    }
+    60% {
+        left: 42%;
+        top: 18%;
+    }
+    80% {
+        left: 78%;
+        top: 18%;
+    }
+    100% {
+        left: 82%;
+        top: 72%;
+    }
+}
+
+@keyframes keyGlow {
+    0%, 100% {
+        opacity: .65;
+        transform: scale(.9);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes exitPulse {
+    0%, 100% {
+        opacity: .5;
+    }
+    50% {
+        opacity: 1;
+    }
 }
 
 /* =====================================================
@@ -3679,49 +5220,435 @@ main,
    Style: Warm fantasy tavern atmosphere
 ===================================================== */
 
-.tavern-image {
-    background:
-        radial-gradient(ellipse at 50% 65%, rgba(241,177,92,.27), transparent 60%),
-        linear-gradient(135deg, #2c1c29, #684438 55%, #171a2b);
+/* =====================================================
+   HARRY POTTER TAVERN
+   Style: Magical tavern sign and animated shelf
+===================================================== */
+
+.tavern-art {
+    width: 300px;
+    height: 130px;
+    margin-top: 15px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.tavern-image .simple-art {
-    width: 100px;
+/* Main sign */
+
+.tavern-sign {
+    width: 180px;
     height: 85px;
-    display: grid;
-    place-items: center;
-    border: 1px solid rgba(245,203,135,.6);
-    border-radius: 12px;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    border: 1px solid rgba(245,203,135,.75);
+    border-radius: 11px;
+
     background: linear-gradient(145deg, #634331, #292033);
-    color: #f4d49b;
-    font: 3.8rem Georgia, serif;
-    text-shadow: 0 0 18px rgba(245,203,135,.65);
-    box-shadow: 0 0 25px rgba(245,177,94,.2);
+
+    box-shadow:
+        0 0 20px rgba(245,177,94,.22),
+        inset 0 0 15px rgba(245,203,135,.08);
+
+    animation: tavernSignGlow 3s ease-in-out infinite;
 }
+
+.tavern-star {
+    color: #ffe3a1;
+    font-size: 23px;
+    text-shadow: 0 0 12px rgba(255,218,140,.9);
+    animation: tavernStarPulse 2s ease-in-out infinite;
+}
+
+.tavern-sign strong {
+    color: #f4d49b;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    letter-spacing: 2.5px;
+}
+
+.tavern-sign small {
+    color: #d2b58b;
+    font-size: 6px;
+    letter-spacing: 1.5px;
+}
+
+/* Shelf */
+
+.tavern-shelf {
+    position: absolute;
+    z-index: 1;
+    bottom: 9px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 235px;
+    height: 4px;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+
+    background: linear-gradient(90deg, #a87542, #e6bd7b, #a87542);
+    box-shadow: 0 2px 8px rgba(241,177,92,.35);
+}
+
+/* Bottles */
+
+.tavern-shelf i {
+    position: relative;
+    bottom: 3px;
+    display: block;
+    width: 12px;
+    height: 17px;
+    border-radius: 3px 3px 1px 1px;
+    background: linear-gradient(90deg, #9b6347, #d9a66b);
+    animation: tavernBottleGlow 3s ease-in-out infinite;
+}
+
+.tavern-shelf i:nth-child(2) {
+    height: 14px;
+    background: linear-gradient(90deg, #77609a, #b18acb);
+    animation-delay: .4s;
+}
+
+.tavern-shelf i:nth-child(3) {
+    height: 19px;
+    background: linear-gradient(90deg, #b18a4b, #e6c47b);
+    animation-delay: .8s;
+}
+
+.tavern-shelf i:nth-child(4) {
+    height: 15px;
+    background: linear-gradient(90deg, #547c70, #8eb5a1);
+    animation-delay: 1.2s;
+}
+
+.tavern-shelf i:nth-child(5) {
+    height: 18px;
+    background: linear-gradient(90deg, #9c554d, #d28a70);
+    animation-delay: 1.6s;
+}
+
+/* Magical particles */
+
+.tavern-spark {
+    position: absolute;
+    z-index: 3;
+    color: #ffe3a1;
+    text-shadow: 0 0 10px rgba(255,218,140,.9);
+    pointer-events: none;
+}
+
+.spark-one {
+    top: 7px;
+    left: 38px;
+    font-size: 16px;
+    animation: tavernSparkle 2s infinite;
+}
+
+.spark-two {
+    top: 25px;
+    right: 35px;
+    font-size: 17px;
+    animation: tavernSparkle 2.5s .5s infinite;
+}
+
+.spark-three {
+    bottom: 30px;
+    left: 65px;
+    font-size: 11px;
+    animation: tavernSparkle 20s .5s infinite;
+}
+
+.spark-four {
+    top: 5px;
+    right: 75px;
+    font-size: 10px;
+    animation: tavernSparkle 2.2s .7s infinite;
+}
+
+
+
+/* Animations */
+
+@keyframes tavernSignGlow {
+    0%, 100% {
+        box-shadow: 0 0 16px rgba(245,177,94,.15);
+    }
+    50% {
+        box-shadow: 0 0 27px rgba(245,177,94,.35);
+    }
+}
+
+@keyframes tavernStarPulse {
+    0%, 100% {
+        transform: scale(.9) rotate(0deg);
+        opacity: .75;
+    }
+    50% {
+        transform: scale(1.2) rotate(15deg);
+        opacity: 1;
+    }
+}
+
+@keyframes tavernBottleGlow {
+    0%, 100% {
+        filter: brightness(.85);
+    }
+    50% {
+        filter: brightness(1.3);
+    }
+}
+
+@keyframes tavernSparkle {
+    0%, 100% {
+        opacity: .2;
+        transform: scale(.7) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.3) rotate(45deg);
+    }
+}
+
+/* Animated tavern beer mugs */
+
+.tavern-mug {
+    position: absolute;
+    z-index: 4;
+    bottom: 16px;
+    font-size: 19px;
+    filter: drop-shadow(0 0 5px rgba(255,190,100,.35));
+    animation: tavernMugFloat 2.5s ease-in-out infinite;
+}
+
+.mug-left {
+    left: 29px;
+    animation-delay: .3s;
+}
+
+.mug-right {
+    right: 29px;
+    animation-delay: .8s;
+}
+
+@keyframes tavernMugFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-4deg);
+    }
+    50% {
+        transform: translateY(-4px) rotate(4deg);
+    }
+}
+
+
 
 /* =====================================================
    15. AI AGENT DESIGN
    Style: AI assistant / workflow network
 ===================================================== */
 
-.ai-image {
+/* =====================================================
+   AI AGENT — COPILOT
+   Style: Intelligent assistant interface
+===================================================== */
+
+.ai-agent-image {
     background:
-        radial-gradient(circle at center, rgba(105,126,255,.3), transparent 60%),
-        linear-gradient(135deg, #101633, #252e61 55%, #10172d);
+        radial-gradient(ellipse at 50% 65%, rgba(69,217,245,.32), transparent 60%),
+        linear-gradient(135deg, #17243c, #345477 55%, #171a2b);
+    position: relative;
+    overflow: hidden;
 }
 
-.ai-image .simple-art {
-    width: 95px;
-    height: 85px;
+.ai-agent-art {
+    width: 300px;
+    height: 130px;
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ai-agent-window {
+    width: 205px;
+    height: 112px;
+    padding: 9px 12px;
+    position: relative;
+    border: 1px solid rgba(69,217,245,.4);
+    border-radius: 8px;
+    background: linear-gradient(145deg, #142b45, #091525);
+    box-shadow: 0 0 20px rgba(69,217,245,.12);
+}
+
+/* Header */
+
+.ai-agent-header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ai-agent-header span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #45d9f5;
+}
+
+.ai-agent-header span:nth-child(2) {
+    background: #9857ff;
+}
+
+.ai-agent-header span:nth-child(3) {
+    background: #39d98a;
+}
+
+.ai-agent-header small {
+    margin-left: auto;
+    color: #a8c9df;
+    font-size: 6px;
+    letter-spacing: 1.5px;
+}
+
+/* AI core */
+
+.ai-agent-core {
+    position: absolute;
+    top: 32px;
+    left: 50%;
+    width: 43px;
+    height: 43px;
+    transform: translateX(-50%);
     display: grid;
     place-items: center;
-    border: 1px solid rgba(147,159,255,.65);
-    border-radius: 20px;
-    background: linear-gradient(145deg, #303c78, #121a3c);
-    color: #bdc8ff;
-    font-size: 3.8rem;
-    text-shadow: 0 0 20px rgba(137,151,255,.85);
-    box-shadow: 0 0 30px rgba(103,119,255,.25);
+    border: 1px solid rgba(69,217,245,.65);
+    border-radius: 50%;
+    background: radial-gradient(circle, #285b83, #132a48);
+    box-shadow: 0 0 18px rgba(69,217,245,.3);
+    animation: aiCorePulse 2.5s ease-in-out infinite;
+}
+
+.ai-core-symbol {
+    color: #d5f8ff;
+    font-size: 23px;
+    text-shadow: 0 0 12px #45d9f5;
+    animation: aiSymbolGlow 2s infinite;
+}
+
+.ai-core-ring {
+    position: absolute;
+    inset: -7px;
+    border: 1px solid rgba(69,217,245,.4);
+    border-radius: 50%;
+    animation: aiRingPulse 2.5s ease-out infinite;
+}
+
+/* Connected agent nodes */
+
+.ai-agent-nodes i {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #45d9f5;
+    box-shadow: 0 0 9px rgba(69,217,245,.8);
+    animation: aiNodePulse 1.8s ease-in-out infinite;
+}
+
+.ai-agent-nodes i:nth-child(1) {
+    top: 43px;
+    left: 42px;
+}
+
+.ai-agent-nodes i:nth-child(2) {
+    top: 67px;
+    right: 38px;
+    background: #9857ff;
+    animation-delay: .5s;
+}
+
+.ai-agent-nodes i:nth-child(3) {
+    top: 34px;
+    right: 48px;
+    background: #39d98a;
+    animation-delay: 1s;
+}
+
+/* Status */
+
+.ai-agent-status {
+    position: absolute;
+    bottom: 9px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    color: #9ddde9;
+    font-size: 7px;
+    letter-spacing: 1.5px;
+}
+
+.ai-agent-status span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #39d98a;
+    box-shadow: 0 0 7px #39d98a;
+    animation: aiStatusPulse 1.5s infinite;
+}
+
+/* Animations */
+
+@keyframes aiCorePulse {
+    0%, 100% {
+        box-shadow: 0 0 12px rgba(69,217,245,.2);
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(69,217,245,.55);
+    }
+}
+
+@keyframes aiSymbolGlow {
+    0%, 100% { opacity: .7; }
+    50% { opacity: 1; }
+}
+
+@keyframes aiRingPulse {
+    0% {
+        transform: scale(.8);
+        opacity: .7;
+    }
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+@keyframes aiNodePulse {
+    0%, 100% {
+        opacity: .45;
+        transform: scale(.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.35);
+    }
+}
+
+@keyframes aiStatusPulse {
+    0%, 100% { opacity: .4; }
+    50% { opacity: 1; }
 }
 
 /* =====================================================
@@ -3729,24 +5656,142 @@ main,
    Style: Scientific / botanical research
 ===================================================== */
 
-.research-image {
+/* RESEARCH SYMPOSIUM */
+
+.symposium-image {
     background:
-        radial-gradient(ellipse at 50% 60%, rgba(99,205,156,.25), transparent 65%),
-        linear-gradient(135deg, #102c32, #20514c 55%, #101e32);
+        radial-gradient(ellipse at 50% 60%, rgba(69, 217, 245, .30), transparent 65%),
+        linear-gradient(135deg, #101b30, #243e5b 55%, #0b1426);
+    position: relative;
+    overflow: hidden;
 }
 
-.research-image .simple-art {
-    width: 95px;
-    height: 85px;
+.symposium-art {
+    width: 300px;
+    height: 130px;
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.symposium-poster {
+    width: 155px;
+    height: 108px;
+    padding: 9px;
+    box-sizing: border-box;
+    position: relative;
+    border: 1px solid rgba(69, 217, 245, .55);
+    border-radius: 5px;
+    background: linear-gradient(145deg, #142b45, #091729);
+    box-shadow:
+        0 0 18px rgba(69, 217, 245, .14),
+        inset 0 0 15px rgba(69, 217, 245, .04);
+    animation: posterFloat 3s ease-in-out infinite;
+}
+
+.poster-header {
+    height: 19px;
+    border-bottom: 1px solid rgba(69, 217, 245, .65);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 7px;
+}
+
+.poster-title {
+    width: 78%;
+    height: 5px;
+    background: #45d9f5;
+    border-radius: 2px;
+    box-shadow: 0 0 6px rgba(69, 217, 245, .3);
+}
+
+.poster-subtitle {
+    width: 48%;
+    height: 3px;
+    background: #789bb8;
+    border-radius: 2px;
+}
+
+.poster-columns {
     display: grid;
-    place-items: center;
-    border: 1px solid rgba(131,231,176,.55);
-    border-radius: 50%;
-    background: linear-gradient(145deg, #285c4d, #122c36);
-    color: #a6f0bd;
-    font-size: 3.8rem;
-    text-shadow: 0 0 18px rgba(131,231,176,.7);
-    box-shadow: 0 0 25px rgba(91,215,151,.18);
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 5px;
+    height: 57px;
+}
+
+.poster-column {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.poster-column > i {
+    display: block;
+    height: 3px;
+    width: 100%;
+    border-radius: 2px;
+    background: rgba(151, 183, 207, .55);
+}
+
+.poster-column > i:nth-child(even) {
+    width: 75%;
+}
+
+.poster-chart {
+    height: 31px;
+    display: flex;
+    align-items: end;
+    justify-content: space-around;
+    gap: 2px;
+    padding: 3px;
+    background: rgba(69, 217, 245, .08);
+    border: 1px solid rgba(69, 217, 245, .18);
+    border-radius: 2px;
+}
+
+.poster-chart span {
+    width: 4px;
+    background: linear-gradient(to top, #398cff, #45d9f5);
+    border-radius: 2px 2px 0 0;
+    animation: posterBars 1.8s ease-in-out infinite alternate;
+}
+
+.poster-chart span:nth-child(1) { height: 35%; }
+.poster-chart span:nth-child(2) { height: 65%; animation-delay: .2s; }
+.poster-chart span:nth-child(3) { height: 85%; animation-delay: .4s; }
+.poster-chart span:nth-child(4) { height: 50%; animation-delay: .6s; }
+.poster-chart span:nth-child(5) { height: 100%; animation-delay: .8s; }
+
+.poster-figure {
+    height: 27px;
+    background: linear-gradient(135deg, rgba(69, 217, 245, .7), rgba(152, 87, 255, .7));
+    border-radius: 2px;
+    opacity: .85;
+}
+
+.poster-footer {
+    display: flex;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.poster-footer span {
+    height: 3px;
+    flex: 1;
+    background: rgba(69, 217, 245, .65);
+    border-radius: 2px;
+}
+
+@keyframes posterFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+@keyframes posterBars {
+    from { opacity: .55; }
+    to { opacity: 1; }
 }
 
 /* =====================================================
@@ -3806,3 +5851,421 @@ main,
 .project-github:hover span {
     transform: translate(2px, -2px);
 }
+
+
+
+
+
+/* =====================================================
+   17.DYNAMIC HOURGLASS THUMBNAIL
+   Style: Animated hourglass with sand flow, JavaScript-themed colors
+===================================================== */
+
+.hourglass-image {
+    background:
+        radial-gradient(circle at center, rgba(100, 120, 255, .14), transparent 60%),
+        linear-gradient(135deg, #15172b, #0a1020);
+    position: relative;
+}
+
+.hourglass-art {
+    width: 65px;
+    height: 90px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hourglass-art::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid #668cff;
+    clip-path: polygon(0 0, 100% 0, 60% 50%, 100% 100%, 0 100%, 40% 50%);
+    background: rgba(102, 140, 255, .06);
+}
+
+.hourglass-image .sand-top,
+.hourglass-image .sand-bottom {
+    width: 35px;
+    height: 25px;
+    background: linear-gradient(135deg, #8ab4ff, #6654d9);
+    position: relative;
+    z-index: 1;
+}
+
+.hourglass-image .sand-top {
+    margin-top: 8px;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.hourglass-image .sand-bottom {
+    margin-bottom: 8px;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.hourglass-image .sand-neck {
+    width: 3px;
+    height: 15px;
+    background: #a78bfa;
+    position: absolute;
+    top: 38px;
+    z-index: 2;
+    box-shadow: 0 0 8px rgba(167, 139, 250, .7);
+}
+
+.hourglass-image .image-label {
+    position: absolute;
+    bottom: 12px;
+    right: 14px;
+    color: #91aaff;
+    font-size: 9px;
+    letter-spacing: 1.3px;
+}
+
+
+/* =====================================================
+   18. SEAT THE AVENGERS THUMBNAIL
+   Style: Seating arrangement with glowing seats
+===================================================== */
+
+.avengers-image {
+    background:
+        radial-gradient(circle at center, rgba(255, 75, 130, .16), transparent 60%),
+        linear-gradient(135deg, #1b1026, #080e1d);
+    position: relative;
+}
+
+.seating-art {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    transform: perspective(300px) rotateX(12deg);
+}
+
+.seat-row {
+    display: flex;
+    gap: 12px;
+}
+
+.seat-row span {
+    width: 27px;
+    height: 22px;
+    border: 1px solid rgba(255, 100, 155, .8);
+    border-radius: 6px 6px 3px 3px;
+    background: linear-gradient(145deg, #ff4f91, #722b65);
+    box-shadow: 0 0 12px rgba(255, 75, 145, .2);
+}
+
+.seat-row:first-child span:first-child {
+    background: linear-gradient(145deg, #ffd166, #b76b35);
+}
+
+.queue-line {
+    width: 115px;
+    height: 2px;
+    margin-top: 5px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ff5795,
+        transparent
+    );
+    box-shadow: 0 0 9px rgba(255, 87, 149, .5);
+}
+
+.avengers-label {
+    position: absolute;
+    bottom: 12px;
+    right: 14px;
+    color: #ff80b0;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+
+/* =====================================================
+   19. JAVA HOUR-GLASS THUMBNAIL
+   Style: An animated hourglass with sand flow, Java-themed colors
+===================================================== */
+
+.java-hourglass-image {
+    background:
+        radial-gradient(circle at center, rgba(255, 190, 75, .14), transparent 60%),
+        linear-gradient(135deg, #211a12, #0a1020);
+    position: relative;
+}
+
+.java-hourglass-art {
+    width: 65px;
+    height: 90px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.java-hourglass-art::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid #d9a441;
+    clip-path: polygon(0 0, 100% 0, 60% 50%, 100% 100%, 0 100%, 40% 50%);
+    background: rgba(217, 164, 65, .06);
+}
+
+.sand-top,
+.sand-bottom {
+    width: 35px;
+    height: 25px;
+    background: linear-gradient(135deg, #ffd166, #b77a24);
+    position: relative;
+    z-index: 1;
+}
+
+.sand-top {
+    margin-top: 8px;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.sand-bottom {
+    margin-bottom: 8px;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.sand-neck {
+    width: 3px;
+    height: 15px;
+    background: #ffd166;
+    position: absolute;
+    top: 38px;
+    z-index: 2;
+    box-shadow: 0 0 8px rgba(255, 209, 102, .7);
+}
+
+.java-hourglass-label {
+    position: absolute;
+    bottom: 12px;
+    right: 14px;
+    color: #e8bd68;
+    font-size: 9px;
+    letter-spacing: 1.3px;
+}
+
+/* =====================================================
+   20. Rock Collector
+   Style: An animated rock collection with glowing gems
+===================================================== */
+/* ROCK COLLECTOR GAME */
+
+.rock-collector-image {
+    background:
+        radial-gradient(ellipse at 50% 65%, rgba(218, 160, 75, .28), transparent 62%),
+        linear-gradient(135deg, #292116, #55412b 55%, #171b29);
+    position: relative;
+    overflow: hidden;
+}
+
+.rock-game-art {
+    width: 300px;
+    height: 130px;
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    position: relative;
+}
+
+.rock-game-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 27px);
+    grid-template-rows: repeat(4, 19px);
+    gap: 4px;
+    padding: 7px;
+    border: 1px solid rgba(238, 185, 100, .4);
+    border-radius: 5px;
+    background: rgba(17, 23, 34, .75);
+    box-shadow: 0 0 20px rgba(218, 160, 75, .12);
+}
+
+.rock-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: 1px solid rgba(238, 185, 100, .17);
+    border-radius: 2px;
+    background: rgba(218, 160, 75, .07);
+    color: #f1c477;
+    font-size: 11px;
+}
+
+.rock-obstacle {
+    background: linear-gradient(145deg, #725538, #382b20);
+    border-color: rgba(238, 185, 100, .25);
+}
+
+.rock-obstacle::after {
+    content: "";
+    width: 9px;
+    height: 9px;
+    background: #9c8058;
+    border-radius: 2px;
+    transform: rotate(45deg);
+    box-shadow: 0 0 5px rgba(218, 160, 75, .25);
+}
+
+.rock-item {
+    color: #ffd477;
+    font-size: 15px;
+    text-shadow: 0 0 8px rgba(255, 193, 83, .8);
+    animation: rockGlow 1.8s ease-in-out infinite alternate;
+}
+
+.rock-item:nth-of-type(5) {
+    animation-delay: .5s;
+}
+
+.rock-player {
+    color: #45d9f5;
+    font-size: 13px;
+    text-shadow: 0 0 9px #45d9f5;
+    animation: rockPlayerMove 3s ease-in-out infinite;
+}
+
+.rock-exit {
+    color: #64dba0;
+    font-size: 15px;
+    text-shadow: 0 0 8px rgba(100, 219, 160, .7);
+}
+
+.rock-game-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #d4b987;
+    font-size: 7px;
+    letter-spacing: 1.8px;
+}
+
+.rock-status-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #64dba0;
+    box-shadow: 0 0 7px #64dba0;
+    animation: rockStatusPulse 1.5s infinite;
+}
+
+@keyframes rockGlow {
+    from { opacity: .6; transform: scale(.85); }
+    to { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes rockPlayerMove {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(3px, 0); }
+    50% { transform: translate(3px, 2px); }
+    75% { transform: translate(0, 2px); }
+}
+
+@keyframes rockStatusPulse {
+    0%, 100% { opacity: .5; }
+    50% { opacity: 1; }
+}
+
+
+/* =====================================================
+   PROJECT THUMBNAILS — TAVERN-STYLE BACKGROUND GLOW
+===================================================== */
+
+/* Vitia Dashboard — Cyan / Blue */
+.dashboard-image {
+    background:
+        radial-gradient(ellipse at 50% 65%, rgba(69,217,245,.30), transparent 60%),
+        linear-gradient(135deg, #17243b, #365477 55%, #171a2b) !important;
+}
+
+/* Customer Segmentation — Blue / Purple */
+.data-image {
+    background:
+        radial-gradient(ellipse at 50% 65%, rgba(152,87,255,.32), transparent 60%),
+        linear-gradient(135deg, #202344, #414477 55%, #171a2b) !important;
+}
+
+/* Gravity Maze — Violet / Blue */
+.maze-image {
+    background:
+        radial-gradient(ellipse at 50% 65%, rgba(80,120,255,.30), transparent 60%),
+        linear-gradient(135deg, #20243f, #414b78 55%, #171a2b) !important;
+}
+
+/* Infinity Marketplace — Cyan / Blue */
+.marketplace-image {
+    background:
+        radial-gradient(ellipse at 50% 65%, rgba(69,217,245,.27), transparent 60%),
+        linear-gradient(135deg, #192c43, #365b76 55%, #171a2b) !important;
+}
+
+/* Stocks — Green / Teal */
+.stocks-image {
+    background:
+        radial-gradient(ellipse at 50% 65%, rgba(57,217,138,.30), transparent 60%),
+        linear-gradient(135deg, #19332f, #386c60 55%, #171a2b) !important;
+}
+
+/* Pizza Company — Amber / Gold */
+.pizza-image {
+    background:
+        radial-gradient(ellipse at 50% 65%, rgba(241,177,92,.32), transparent 60%),
+        linear-gradient(135deg, #38251f, #79503b 55%, #171a2b) !important;
+}
+
+/* Hangman — Cyan / Purple */
+.hangman-image {
+    background:
+        radial-gradient(ellipse at 50% 65%, rgba(152,87,255,.30), transparent 60%),
+        linear-gradient(135deg, #20233f, #454477 55%, #171a2b) !important;
+}
+
+/* Gringotts — Gold / Bronze */
+.bank-image {
+    background:
+        radial-gradient(ellipse at 50% 65%, rgba(241,177,92,.30), transparent 60%),
+        linear-gradient(135deg, #30251e, #705137 55%, #171a2b) !important;
+}
+
+/* Bike Sharing — Green / Teal */
+.bike-image {
+    background:
+        radial-gradient(ellipse at 50% 65%, rgba(90,220,170,.30), transparent 60%),
+        linear-gradient(135deg, #173a36, #39766b 55%, #171a2b) !important;
+}
+
+/* Weather Analysis — Sky Blue */
+.weather-image {
+    background:
+        radial-gradient(ellipse at 50% 65%, rgba(69,190,245,.32), transparent 60%),
+        linear-gradient(135deg, #1c3049, #456c91 55%, #171a2b) !important;
+}
+
+/* Exploratory Data Analysis — Purple */
+.exploratory-image {
+    background:
+        radial-gradient(ellipse at 50% 65%, rgba(152,87,255,.32), transparent 60%),
+        linear-gradient(135deg, #28213e, #554276 55%, #171a2b) !important;
+}
+
+/* Library Management — Copper / Brown */
+.library-image {
+    background:
+        radial-gradient(ellipse at 50% 65%, rgba(210,151,91,.30), transparent 60%),
+        linear-gradient(135deg, #352725, #765044 55%, #171a2b) !important;
+}
+

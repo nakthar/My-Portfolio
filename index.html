@@ -220,7 +220,7 @@
                         <p>Collaborated with VITIA to develop a system monitoring and incident management dashboard. Contributed to requirements gathering, front-end and back-end development, database integration, and iterative testing.</p>
                         <div class="tags"><span>JavaScript</span><span>SQL</span><span>HTML/CSS</span><span>Agile</span><span>Scrum</span></div>
                         
-                        <a href="YOUR_REPOSITORY_URL" class="project-github" target="_blank"rel="noopener noreferrer">
+                        <a href="#" class="project-github private-project" target="_blank"rel="noopener noreferrer">
                                Private Company project <span></span>
                         </a>
                     </div>
@@ -240,7 +240,7 @@
                         <p>Collaborated with Growth Partner AI to integrate and preprocess prospect engagement data, analyze customer segments, and develop predictive models to support sales conversion insights.</p>
                         <div class="tags"><span>SQL</span><span>SQLite</span><span>Data Mining</span><span>Predictive Modeling</span></div>
                         
-                        <a href="YOUR_REPOSITORY_URL" class="project-github" target="_blank"rel="noopener noreferrer">
+                        <a href="#" class="project-github private-project" target="_blank"rel="noopener noreferrer">
                                Private Company Project <span></span>
                         </a>
                     </div>
@@ -251,10 +251,51 @@
                     <div class="project-image maze-image">
                         <span class="project-number">03 / GAME DEVELOPMENT · WINTER 2026</span>
                         <div class="maze-art">
-                            <div class="maze-square square-one"></div>
-                            <div class="maze-square square-two"></div>
-                            <div class="maze-square square-three"></div>
-                            <div class="maze-center"></div>
+                            <svg class="maze-board" viewBox="0 0 220 125" xmlns="http://www.w3.org/2000/svg">
+
+                                <defs>
+                                    <filter id="mazeGlow">
+                                        <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                                        <feMerge>
+                                            <feMergeNode in="blur"/>
+                                            <feMergeNode in="SourceGraphic"/>
+                                        </feMerge>
+                                    </filter>
+                                </defs>
+
+                                <!-- Maze pathways -->
+                                <g class="maze-walls">
+                                    <path d="
+                                        M 10 10 H 65 V 35 H 90
+                                        M 65 10 V 25
+                                        M 90 10 H 145 V 45 H 175
+                                        M 175 10 H 210
+                                        M 10 10 V 95 H 35 V 115
+                                        M 35 35 V 75 H 75
+                                        M 90 35 V 65 H 120 V 95
+                                        M 145 45 V 75 H 190
+                                        M 190 45 V 90 H 210
+                                        M 10 95 H 80 V 115
+                                        M 80 65 H 105
+                                        M 105 95 H 145 V 115
+                                        M 145 75 V 100 H 190
+                                        M 190 100 V 115
+                                        M 80 115 H 190
+                                    "/>
+                                </g>
+
+                                <!-- Destination -->
+                                <circle class="maze-goal" cx="190" cy="100" r="4"/>
+
+                                <!-- Moving ball follows a winding route -->
+                                <circle class="maze-ball" r="4">
+                                    <animateMotion
+                                        dur="6s"
+                                        repeatCount="indefinite"
+                                        path="M 15 15 H 60 V 30 H 85 V 15 H 140 V 50 H 170 V 80 H 185 V 100"/>
+                                </circle>
+
+                            </svg>
                         </div>
                     </div>
                     <div class="project-info">
@@ -262,8 +303,8 @@
                         <p>Developed a 2D grid-based puzzle game involving directional movement and path planning. Used iterative AI-assisted development to refine game logic, debug code, and improve the interface.</p>
                         <div class="tags"><span>Java</span><span>JavaFX</span><span>CSS</span><span>AI Tools</span></div>
                         
-                        <a href="YOUR_REPOSITORY_URL" class="project-github" target="_blank"rel="noopener noreferrer">
-                               View on GitHub <span></span>
+                        <a href="#" class="project-github" target="_blank"rel="noopener noreferrer">
+                               View on GitHub <span>↗</span>
                         </a>
                     </div>
                 </article>
@@ -272,15 +313,45 @@
                 <article class="project-card" project-hidden>
                     <div class="project-image marketplace-image">
                         <span class="project-number">04 / WEB DEVELOPMENT · WINTER 2026</span>
-                        <div class="marketplace-art">∞</div>
+                        <div class="marketplace-art">
+                            <div class="marketplace-window">
+                                <div class="marketplace-header">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+
+                                <div class="marketplace-products">
+                                    <div class="marketplace-product">
+                                        <i></i>
+                                        <span></span>
+                                    </div>
+                                    <div class="marketplace-product">
+                                        <i></i>
+                                        <span></span>
+                                    </div>
+                                    <div class="marketplace-product">
+                                        <i></i>
+                                        <span></span>
+                                    </div>
+                                </div>
+
+                                <div class="marketplace-transaction">
+                                    <span class="transaction-check">✓</span>
+                                    <span class="transaction-line"></span>
+                                </div>
+                            </div>
+
+                            <div class="marketplace-cart">🛒</div>
+                        </div>
                     </div>
                     <div class="project-info">
                         <h3>Infinity Marketplace</h3>
                         <p>Built a server-based marketplace application with user authentication, profile rendering, and item purchasing. Integrated JSON persistence and transaction logic to update balances and inventory.</p>
                         <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub</span></div>
                         
-                        <a href="YOUR_REPOSITORY_URL" class="project-github" target="_blank"rel="noopener noreferrer">
-                               View on GitHub <span></span>
+                        <a href="https://github.com/nakthar/Marketplace-App-Deploy" class="project-github" target="_blank"rel="noopener noreferrer">
+                               View on GitHub <span>↗</span>
                         </a>
                     </div>
                 </article>
@@ -289,15 +360,43 @@
                 <article class="project-card" project-hidden>
                     <div class="project-image stocks-image">
                         <span class="project-number">05 / WEB DEVELOPMENT · WINTER 2026</span>
-                        <div class="stocks-art">↗</div>
+                        <div class="stocks-art">
+                            <div class="stocks-window">
+                                <div class="stocks-header">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+
+                                <div class="stocks-price">
+                                    <span class="price-value">$24,850</span>
+                                    <span class="price-change">+4.8%</span>
+                                </div>
+
+                                <div class="stocks-chart">
+                                    <svg viewBox="0 0 150 55">
+                                        <polyline
+                                            class="stock-chart-line"
+                                            points="0,45 20,35 40,40 60,22 80,30 100,12 120,19 150,3"
+                                        />
+                                    </svg>
+                                </div>
+
+                                <div class="stocks-portfolio">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <div class="project-info">
                         <h3>Stocks Web Application</h3>
                         <p>Created a single-page stock application using vanilla JavaScript, dynamic DOM manipulation, JSON parsing, and event delegation to manage users, portfolios, and stock details.</p>
                         <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>JSON</span></div>
                     
-                        <a href="YOUR_REPOSITORY_URL" class="project-github" target="_blank"rel="noopener noreferrer">
-                               View on GitHub <span></span>
+                        <a href="https://github.com/nakthar/Stocks-Web-App" class="project-github" target="_blank"rel="noopener noreferrer">
+                               View on GitHub <span>↗</span>
                         </a>
                     </div>
                 </article>
@@ -306,15 +405,33 @@
                 <article class="project-card" project-hidden>
                     <div class="project-image pizza-image">
                         <span class="project-number">06 / JAVA DEVELOPMENT · FALL 2025</span>
-                        <div class="simple-art">🍕</div>
+                        
+                        <div class="pizza-art interactive-pizza" id="pizzaCustomizer"
+                            data-type="pepperoni">
+
+                            <div class="pizza">
+                                <div class="pizza-cheese"></div>
+                                <div class="interactive-toppings"></div>
+                            </div>
+
+                            <span class="pizza-type-label">PEPPERONI</span>
+
+                            <div class="pizza-choices">
+                                <button type="button" data-pizza="pepperoni">Pepperoni</button>
+                                <button type="button" data-pizza="veggie">Veggie</button>
+                                <button type="button" data-pizza="cheese">Cheese</button>
+                                <button type="button" data-pizza="supreme">Supreme</button>
+                            </div>
+                        </div>
+
                     </div>
                     <div class="project-info">
                         <h3>Pizza Company</h3>
                         <p>Engineered a JavaFX application for customizing pizzas through real-time image layering. Used object-oriented design and StackPane rendering, with options to reset orders or export pizza images as PNG files.</p>
                         <div class="tags"><span>Java</span><span>JavaFX</span><span>OOP</span></div>
                     
-                        <a href="YOUR_REPOSITORY_URL" class="project-github" target="_blank"rel="noopener noreferrer">
-                               View on GitHub <span></span>
+                        <a href="https://github.com/nakthar/Pizza-Company" class="project-github" target="_blank"rel="noopener noreferrer">
+                               View on GitHub <span>↗</span>
                         </a>
                     </div>
                 </article>
@@ -323,15 +440,31 @@
                 <article class="project-card" project-hidden>
                     <div class="project-image hangman-image">
                         <span class="project-number">07 / GAME DEVELOPMENT · FALL 2025</span>
-                        <div class="simple-art">?</div>
+                        <div class="simple-art hangman-art">
+                            <div class="gallows">
+                                <span class="gallows-top"></span>
+                                <span class="gallows-side"></span>
+                                <span class="gallows-base"></span>
+                                <span class="gallows-rope"></span>
+                            </div>
+
+                            <div class="hangman-figure">
+                                <span class="hangman-head"></span>
+                                <span class="hangman-body"></span>
+                                <span class="hangman-arm left"></span>
+                                <span class="hangman-arm right"></span>
+                                <span class="hangman-leg left"></span>
+                                <span class="hangman-leg right"></span>
+                            </div>
+                        </div>
                     </div>
                     <div class="project-info">
                         <h3>Hangman Application</h3>
                         <p>Developed a JavaFX Hangman game with event-driven gameplay, interactive layouts, guess tracking, dynamic letter reveals, and a reset feature.</p>
                         <div class="tags"><span>Java</span><span>JavaFX</span><span>ArrayList</span></div>
                         
-                        <a href="YOUR_REPOSITORY_URL" class="project-github" target="_blank"rel="noopener noreferrer">
-                               View on GitHub <span></span>
+                        <a href="https://github.com/nakthar/Hangman-App" class="project-github" target="_blank"rel="noopener noreferrer">
+                               View on GitHub <span>↗</span>
                         </a>
                     </div>
                 </article>
@@ -340,15 +473,19 @@
                 <article class="project-card" project-hidden>
                     <div class="project-image bank-image">
                         <span class="project-number">08 / APPLICATION DEVELOPMENT · FALL 2025</span>
-                        <div class="bank-art"><span>G</span><small>GRINGOTTS</small><small>WIZARDING BANK</small></div>
+                        <div class="bank-art">
+                        <span>G</span>
+                        <small>GRINGOTTS</small>
+                        <small>WIZARDING BANK</small>
+                    </div>
                     </div>
                     <div class="project-info">
                         <h3>Gringotts Wizarding Bank Manager</h3>
                         <p>Developed a multi-class C++ banking system featuring deposits, withdrawals, currency conversion, transaction tracking, dynamic memory management, and validation.</p>
                         <div class="tags"><span>C++</span><span>OOP</span><span>Memory Management</span></div>
                     
-                        <a href="YOUR_REPOSITORY_URL" class="project-github" target="_blank"rel="noopener noreferrer">
-                               View on GitHub <span></span>
+                        <a href="https://github.com/nakthar/Gringotts-Wizarding-Bank-Manager" class="project-github" target="_blank"rel="noopener noreferrer">
+                               View on GitHub <span>↗</span>
                         </a>
                     </div>
                 </article>
@@ -364,8 +501,8 @@
                         <p>Structured a two-year Boston Blue Bikes dataset in SQLite, creating relational tables, validating foreign-key relationships, and preparing multi-quarter station and trip data for analysis.</p>
                         <div class="tags"><span>SQL</span><span>SQLite</span><span>Data Cleaning</span></div>
                     
-                        <a href="YOUR_REPOSITORY_URL" class="project-github" target="_blank"rel="noopener noreferrer">
-                               View on GitHub <span></span>
+                        <a href="https://github.com/nakthar/Bike-Sharing-Program" class="project-github" target="_blank"rel="noopener noreferrer">
+                               View on GitHub <span>↗</span>
                         </a>
                     </div>
                 </article>
@@ -374,14 +511,43 @@
                 <article class="project-card" project-hidden>
                     <div class="project-image weather-image">
                         <span class="project-number">10 / DATA ANALYSIS · WINTER 2026</span>
-                        <div class="simple-art">☀</div>
+                        
+                        <div class="weather-art">
+                            <div class="weather-display">
+
+                                <div class="weather-scene sunny">
+                                    <div class="weather-sun"></div>
+                                    <div class="weather-cloud">
+                                        <i></i><i></i><i></i>
+                                    </div>
+                                    <div class="weather-rain">
+                                        <i></i><i></i><i></i>
+                                    </div>
+                                    <div class="weather-snow">
+                                        <i></i><i></i><i></i>
+                                    </div>
+                                </div>
+
+                                <div class="weather-info">
+                                    <strong class="weather-temperature">28°</strong>
+                                    <span class="weather-condition">SUNNY</span>
+                                </div>
+
+                            </div>
+
+                            <div class="weather-brand">
+                                <strong>WEATHER Analysis</strong>
+                                <span>LIVE CONDITIONS · DATA INSIGHTS</span>
+                            </div>
+                        </div>
+
                     </div>
                     <div class="project-info">
                         <h3>Michigan Weather Data Analysis</h3>
                         <p>Analyzed a year-long Michigan weather dataset using SQLite queries and Excel visualizations to identify temperature and precipitation trends.</p>
                         <div class="tags"><span>SQL</span><span>SQLite</span><span>Excel</span></div>
-                        <a href="YOUR_REPOSITORY_URL" class="project-github" target="_blank"rel="noopener noreferrer">
-                               View on GitHub <span></span>
+                        <a href="https://github.com/nakthar/Analyzing-Weather-Data" class="project-github" target="_blank"rel="noopener noreferrer">
+                               View on GitHub <span>↗</span>
                         </a>
                     </div>
                 </article>
@@ -400,8 +566,8 @@
                         <p>Designed a relational database, wrote SQL queries, explored a real-world dataset, and presented findings through visualizations and a structured analytical report.</p>
                         <div class="tags"><span>SQL</span><span>SQLite</span><span>GitHub</span></div>
                         
-                        <a href="YOUR_REPOSITORY_URL" class="project-github" target="_blank"rel="noopener noreferrer">
-                               View on GitHub <span></span>
+                        <a href="https://github.com/nakthar/Exploratory-Data-Analysis-on-Airline-Flights" class="project-github" target="_blank"rel="noopener noreferrer">
+                               View on GitHub <span>↗</span>
                         </a>
                     </div>
                 </article>
@@ -410,15 +576,42 @@
                 <article class="project-card" project-hidden>
                     <div class="project-image library-image">
                         <span class="project-number">12 / APPLICATION DEVELOPMENT · WINTER 2025</span>
-                        <div class="simple-art">▤</div>
+                        <div class="library-art">
+                            <div class="library-window">
+                                <div class="library-header">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <small>LIBRARY MANAGEMENT</small>
+                                </div>
+
+                                <div class="library-shelf">
+                                    <i></i>
+                                    <i></i>
+                                    <i></i>
+                                    <i></i>
+                                    <i></i>
+                                </div>
+
+                                <div class="library-shelf second-shelf">
+                                    <i></i>
+                                    <i></i>
+                                    <i></i>
+                                    <i></i>
+                                </div>
+
+                                <div class="library-scan"></div>
+                                <div class="library-status">BOOKS ORGANIZED</div>
+                            </div>
+                        </div>
                     </div>
                     <div class="project-info">
                         <h3>Library Management System</h3>
                         <p>Designed a C++ system supporting member and administrator operations, role-based functionality, custom data categories, and safeguards for borrowing limits and invalid selections.</p>
                         <div class="tags"><span>C++</span><span>OOP</span><span>Validation</span></div>
                         
-                        <a href="YOUR_REPOSITORY_URL" class="project-github" target="_blank"rel="noopener noreferrer">
-                               View on GitHub <span></span>
+                        <a href="https://github.com/nakthar/Library-System" class="project-github" target="_blank"rel="noopener noreferrer">
+                               View on GitHub <span>↗</span>
                         </a>
                     </div>
                 </article>
@@ -427,15 +620,35 @@
                 <article class="project-card" project-hidden>
                     <div class="project-image adventure-image">
                         <span class="project-number">13 / GAME DEVELOPMENT · WINTER 2025</span>
-                        <div class="simple-art">⚔</div>
+                        <div class="adventure-art">
+                            <div class="apartment-layout">
+                                <div class="apartment-room room-one"></div>
+                                <div class="apartment-room room-two"></div>
+                                <div class="apartment-room room-three"></div>
+
+                                <div class="apartment-wall wall-one"></div>
+                                <div class="apartment-wall wall-two"></div>
+                                <div class="apartment-wall wall-three"></div>
+
+                                <div class="apartment-key">⚿</div>
+                                <div class="apartment-player">●</div>
+
+                                <div class="apartment-exit">
+                                    <span>EXIT</span>
+                                    <i>↗</i>
+                                </div>
+                            </div>
+
+                            <div class="adventure-label">ESCAPE THE APARTMENT</div>
+                        </div>
                     </div>
                     <div class="project-info">
                         <h3>C++ Adventure Game</h3>
                         <p>Built an adventure game using inheritance and polymorphism, with inventory management, item interactions, player movement, and defined gameplay objectives.</p>
                         <div class="tags"><span>C++</span><span>Inheritance</span><span>Polymorphism</span></div>
                         
-                        <a href="YOUR_REPOSITORY_URL" class="project-github" target="_blank"rel="noopener noreferrer">
-                               View on GitHub <span></span>
+                        <a href="https://github.com/nakthar/Adventure-Game-" class="project-github" target="_blank"rel="noopener noreferrer">
+                               View on GitHub <span>↗</span>
                         </a>
                     </div>
                 </article>
@@ -444,15 +657,36 @@
                 <article class="project-card" project-hidden>
                     <div class="project-image tavern-image">
                         <span class="project-number">14 / WEB DEVELOPMENT · WINTER 2026</span>
-                        <div class="simple-art">✦</div>
+                        <div class="tavern-art">
+                            <div class="tavern-sign">
+                                <span class="tavern-star">✦</span>
+                                <strong>THE TAVERN</strong>
+                                <small>MAGICAL GATHERING PLACE</small>
+                            </div>
+
+                            <div class="tavern-shelf">
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                            </div>
+                            <div class="tavern-mug mug-left">🍺</div>
+                            <div class="tavern-mug mug-right">🍺</div>
+
+                            <span class="tavern-spark spark-one">✦</span>
+                            <span class="tavern-spark spark-two">✧</span>
+                            <span class="tavern-spark spark-three">✦</span>
+                            <span class="tavern-spark spark-four">✧</span>
+                        </div>
                     </div>
                     <div class="project-info">
                         <h3>Harry Potter Tavern</h3>
                         <p>Built a four-page restaurant website using semantic HTML5 and CSS, featuring consistent navigation, a review form, and a formatted hours-of-operation table.</p>
                         <div class="tags"><span>HTML5</span><span>CSS</span><span>Web Design</span></div>
                         
-                        <a href="YOUR_REPOSITORY_URL" class="project-github" target="_blank"rel="noopener noreferrer">
-                               View on GitHub <span></span>
+                        <a href="https://github.com/nakthar/Harry-Potter-Tavern" class="project-github" target="_blank"rel="noopener noreferrer">
+                               View on GitHub <span>↗</span>
                         </a>
                     </div>
                 </article>
@@ -461,32 +695,273 @@
                 <article class="project-card" project-hidden>
                     <div class="project-image ai-image">
                         <span class="project-number">15 / ARTIFICIAL INTELLIGENCE · WINTER 2026</span>
-                        <div class="simple-art">✧</div>
+                        <div class="ai-agent-art">
+                            <div class="ai-agent-window">
+                                <div class="ai-agent-header">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <small>AI AGENT</small>
+                                </div>
+
+                                <div class="ai-agent-core">
+                                    <span class="ai-core-symbol">✧</span>
+                                    <div class="ai-core-ring"></div>
+                                </div>
+
+                                <div class="ai-agent-nodes">
+                                    <i></i>
+                                    <i></i>
+                                    <i></i>
+                                </div>
+
+                                <div class="ai-agent-status">
+                                    <span></span>
+                                    AGENT ACTIVE
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <div class="project-info">
                         <h3>AI Agent Design</h3>
                         <p>Designed and tested a custom Microsoft Copilot 365 agent by defining its purpose, prompts, users, and reference files. Evaluated its performance, limitations, and responsible use.</p>
                         <div class="tags"><span>Microsoft Copilot</span><span>Prompt Design</span><span>AI Evaluation</span></div>
                         
-                        <a href="YOUR_REPOSITORY_URL" class="project-github" target="_blank"rel="noopener noreferrer">
-                               View on GitHub <span></span>
+                        <a href="https://github.com/nakthar/AI-Assisted-Gravity-Maze" class="project-github" target="_blank"rel="noopener noreferrer">
+                               View on GitHub <span>↗</span>
                         </a>
                     </div>
                 </article>
 
                 <!-- RESEARCH SYMPOSIUM -->
                 <article class="project-card" project-hidden>
-                    <div class="project-image research-image">
+                    <div class="project-image symposium-image">
                         <span class="project-number">16 / RESEARCH · FALL 2025</span>
-                        <div class="simple-art">✿</div>
+                        <div class="symposium-art">
+                        <div class="symposium-poster">
+                            <div class="poster-header">
+                                <span class="poster-title"></span>
+                                <span class="poster-subtitle"></span>
+                            </div>
+
+                            <div class="poster-columns">
+                                <div class="poster-column">
+                                    <i></i>
+                                    <i></i>
+                                    <i></i>
+                                    <i></i>
+                                </div>
+
+                                <div class="poster-column poster-middle">
+                                    <div class="poster-chart">
+                                        <span></span><span></span><span></span>
+                                        <span></span><span></span>
+                                    </div>
+                                    <i></i>
+                                    <i></i>
+                                </div>
+
+                                <div class="poster-column">
+                                    <div class="poster-figure"></div>
+                                    <i></i>
+                                    <i></i>
+                                    <i></i>
+                                </div>
+                            </div>
+
+                            <div class="poster-footer">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
                     </div>
                     <div class="project-info">
                         <h3>Research Symposium Poster Presentation</h3>
                         <p>Collaborated with a four-member team to investigate how leaf pigmentation relates to stomatal openness in green and purple bean leaves, gathering observations and presenting findings.</p>
                         <div class="tags"><span>Research</span><span>Data Collection</span><span>Presentation</span></div>
                         
-                        <a href="YOUR_REPOSITORY_URL" class="project-github" target="_blank"rel="noopener noreferrer">
-                               View on GitHub <span></span>
+                        <a href="ResearchSymposiumPoster.pdf" class="project-github" target="_blank"rel="noopener noreferrer" download>
+                               Download Poster ↓<span></span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- DYNAMIC HOURGLASS -->
+                <article class="project-card" project-hidden>
+                    <div class="project-image hourglass-image">
+                        <div class="hourglass-art">
+                            <div class="sand-top"></div>
+                            <div class="sand-neck"></div>
+                            <div class="sand-bottom"></div>
+                        </div>
+                        <span class="image-label">INTERACTIVE JAVASCRIPT</span>
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Dynamic Hourglass</h3>
+
+                        <p>
+                            Built an interactive hourglass timer using JavaScript,
+                            featuring loop-based rendering, DOM manipulation,
+                            and event-driven time controls. Designed a responsive
+                            interface with HTML and CSS.
+                        </p>
+
+                        <div class="tags">
+                            <span>JavaScript</span>
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>DOM Manipulation</span>
+                        </div>
+
+                        <a href="https://github.com/nakthar/Dynamic-Hourglass" class="project-github" target="_blank" rel="noopener noreferrer">
+                            View on GitHub <span>↗</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- SEAT THE AVENGERS -->
+                <article class="project-card" project-hidden>
+                    <div class="project-image avengers-image">
+                        <div class="seating-art">
+                            <div class="seat-row">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <div class="seat-row">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <div class="queue-line"></div>
+                        </div>
+                        <span class="avengers-label">OOP SIMULATION</span>
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Seat the Avengers — OOP Simulation</h3>
+
+                        <p>
+                            Developed a C++ simulation to manage seating at a
+                            shawarma store using stacks, queues, and vectors.
+                            Implemented seating policies that prioritize Avengers
+                            while efficiently accommodating regular customers.
+                        </p>
+
+                        <div class="tags">
+                            <span>C++</span>
+                            <span>OOP</span>
+                            <span>Stacks</span>
+                            <span>Queues</span>
+                            <span>Vectors</span>
+                        </div>
+
+                        <a href="https://github.com/nakthar/Seat-the-Avengers---OOP-Simulation" class="project-github" target="_blank" rel="noopener noreferrer">
+                            View on GitHub <span>↗</span>
+                        </a>
+                    </div>
+                </article>
+
+
+                <!-- HOUR-GLASS -->
+                <article class="project-card" project-hidden>
+                    <div class="project-image java-hourglass-image">
+                        <div class="java-hourglass-art">
+                            <div class="sand-top"></div>
+                            <div class="sand-neck"></div>
+                            <div class="sand-bottom"></div>
+                        </div>
+                        <span class="java-hourglass-label">JAVA CONSOLE SIMULATION</span>
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Hour-Glass</h3>
+
+                        <p>
+                            Developed a Java console-based hourglass clock
+                            simulation using loops and Java syntax to represent
+                            the flow of time. Implemented user input for outer
+                            and inner materials, generated a 28-row structure,
+                            and updated the hourglass display.
+                        </p>
+
+                        <div class="tags">
+                            <span>Java</span>
+                            <span>Loops</span>
+                            <span>User Input</span>
+                            <span>Console Application</span>
+                        </div>
+
+                        <a href="https://github.com/nakthar/Hour-Glass" class="project-github" target="_blank"rel="noopener noreferrer">
+                            View on GitHub <span>↗</span>
+                        </a>
+                    </div>
+                </article>
+                
+                <!-- ROCK COLLECTOR GAME -->
+                <article class="project-card" project-hidden>
+                    <div class="project-image rock-collector-image">
+                        <span class="project-number"> / JAVA DEVELOPMENT</span>
+
+                        <div class="rock-game-art">
+                            <div class="rock-game-grid">
+                                <span class="rock-cell"></span>
+                                <span class="rock-cell rock-obstacle"></span>
+                                <span class="rock-cell rock-item">◆</span>
+                                <span class="rock-cell"></span>
+                                <span class="rock-cell"></span>
+
+                                <span class="rock-cell"></span>
+                                <span class="rock-cell rock-player">●</span>
+                                <span class="rock-cell"></span>
+                                <span class="rock-cell rock-obstacle"></span>
+                                <span class="rock-cell rock-item">◆</span>
+
+                                <span class="rock-cell rock-obstacle"></span>
+                                <span class="rock-cell"></span>
+                                <span class="rock-cell"></span>
+                                <span class="rock-cell"></span>
+                                <span class="rock-cell"></span>
+
+                                <span class="rock-cell"></span>
+                                <span class="rock-cell rock-item">◆</span>
+                                <span class="rock-cell rock-obstacle"></span>
+                                <span class="rock-cell"></span>
+                                <span class="rock-cell rock-exit">↗</span>
+                            </div>
+
+                            <div class="rock-game-status">
+                                <span class="rock-status-dot"></span>
+                                GRID NAVIGATION ACTIVE
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Rock Collector Game</h3>
+
+                        <p>
+                            Developed a modular Java program simulating a 2D grid-based
+                            navigation system for StarLord. Implemented arrays and
+                            directional logic to process movement commands, track player
+                            positions, collect items, and avoid forbidden spaces.
+                        </p>
+
+                        <div class="tags">
+                            <span>Java</span>
+                            <span>2D Grid Navigation</span>
+                            <span>Arrays</span>
+                            <span>Game Logic</span>
+                        </div>
+
+                        <a href="https://github.com/nakthar/Rock-Collector-Game"
+                        class="project-github"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                            View on GitHub <span>↗</span>
                         </a>
                     </div>
                 </article>

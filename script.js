@@ -335,3 +335,72 @@ if (prefersReducedMotion || !("IntersectionObserver" in window)) {
     });
 
 });
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    const customizer = document.querySelector("#pizzaCustomizer");
+
+    if (!customizer) return;
+
+    const toppings = customizer.querySelector(".interactive-toppings");
+    const label = customizer.querySelector(".pizza-type-label");
+    const buttons = customizer.querySelectorAll("[data-pizza]");
+
+    const pizzaTypes = {
+        pepperoni: "PEPPERONI",
+        veggie: "VEGGIE",
+        cheese: "CHEESE",
+        supreme: "SUPREME"
+    };
+
+    function changePizza(type) {
+        if (!pizzaTypes[type]) return;
+
+        toppings.className = `interactive-toppings ${type}`;
+        toppings.innerHTML = `
+            <i></i><i></i><i></i><i></i><i></i>
+        `;
+
+        label.textContent = pizzaTypes[type];
+        customizer.dataset.type = type;
+
+        buttons.forEach(button => {
+            const selected = button.dataset.pizza === type;
+            button.classList.toggle("active", selected);
+            button.setAttribute("aria-pressed", selected);
+        });
+    }
+
+    buttons.forEach(button => {
+        button.addEventListener("click", () => {
+            changePizza(button.dataset.pizza);
+        });
+    });
+
+    changePizza("pepperoni");
+});
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".weather-art").forEach(weather => {
+        const temperature = weather.querySelector(".weather-temperature");
+        const condition = weather.querySelector(".weather-condition");
+
+        const forecasts = [
+            { temp: "28°", label: "SUNNY" },
+            { temp: "22°", label: "CLOUDY" },
+            { temp: "17°", label: "RAINY" },
+            { temp: "-2°", label: "SNOWY" }
+        ];
+
+        let index = 0;
+
+        setInterval(() => {
+            index = (index + 1) % forecasts.length;
+
+            temperature.textContent = forecasts[index].temp;
+            condition.textContent = forecasts[index].label;
+        }, 3000);
+    });
+});
