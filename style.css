@@ -971,9 +971,10 @@ button {
 
 
 
+
 /* =========================
    SKILLS
-   Consistent icon and title alignment
+   Technical Skills Grid
 ========================= */
 
 .skills {
@@ -1007,7 +1008,9 @@ button {
     font-size: .79rem;
 }
 
-/* Grid */
+/* =========================
+   SKILL GRID
+========================= */
 
 .skills .skill-grid {
     display: grid;
@@ -1016,12 +1019,16 @@ button {
     align-items: stretch;
 }
 
-/* Every skill card has the same two fixed rows */
+/* =========================
+   SKILL CARDS
+========================= */
 
 .skills .skill {
+    position: relative;
     min-width: 0;
     height: 78px;
     padding: 7px 4px;
+    overflow: hidden;
 
     display: grid;
     grid-template-rows: 30px 17px;
@@ -1029,49 +1036,110 @@ button {
     align-content: center;
     row-gap: 5px;
 
-    border: 1px solid var(--border);
+    border: 1px solid rgba(93, 155, 235, .17);
     border-radius: 10px;
-    background: linear-gradient(145deg, #142849, #0a1730);
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(69, 217, 245, .07),
+            transparent 70%
+        ),
+        linear-gradient(145deg, #142849, #0a1730);
 
     color: #d7e2f1;
     font-size: .72rem;
     text-align: center;
 
-    transition: transform .25s, border-color .25s, box-shadow .25s;
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        background .25s ease,
+        box-shadow .25s ease;
 }
+
+/* Subtle top highlight */
+
+.skills .skill::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(69, 217, 245, .35),
+        transparent
+    );
+    opacity: .6;
+}
+
+/* Hover effect */
 
 .skills .skill:hover {
     transform: translateY(-4px);
-    border-color: var(--cyan);
-    box-shadow: 0 8px 20px rgba(40, 119, 230, .17);
+    border-color: rgba(69, 217, 245, .55);
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(69, 217, 245, .13),
+            transparent 75%
+        ),
+        linear-gradient(145deg, #183454, #0b1c35);
+
+    box-shadow:
+        0 7px 18px rgba(40, 119, 230, .14),
+        0 0 12px rgba(69, 217, 245, .05);
 }
 
-/* Icon area */
+/* =========================
+   ICON AREA
+========================= */
 
 .skills .skill b {
     width: 29px;
     height: 29px;
+
     display: grid;
     place-items: center;
+
     border-radius: 7px;
     font: 700 .85rem var(--font-heading);
+
+    transition:
+        transform .25s ease,
+        filter .25s ease;
 }
 
-/* Skill name area */
+.skills .skill:hover b {
+    transform: scale(1.1);
+    filter: brightness(1.15);
+}
+
+/* =========================
+   SKILL NAME
+========================= */
 
 .skills .skill span {
     width: 100%;
     height: 17px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     color: #d7e2f1;
     font-size: .68rem;
     line-height: 1;
     white-space: nowrap;
 }
 
-/* Individual skill icon styles */
+/* =========================
+   PROGRAMMING LANGUAGE ICONS
+========================= */
 
 .skills .skill .java {
     color: #ff9b42;
@@ -1123,7 +1191,76 @@ button {
     font-size: 1.35rem;
 }
 
-/* Legacy skill-card compatibility */
+/* =========================
+   FRAMEWORKS & TECHNOLOGIES
+========================= */
+
+.skills .skill b:not(
+    .java,
+    .cpp,
+    .python,
+    .sql,
+    .js,
+    .javascript,
+    .html,
+    .css,
+    .git,
+    .react
+) {
+    color: #65d8f5;
+    background: rgba(69, 217, 245, .10);
+    border: 1px solid rgba(69, 217, 245, .16);
+    font-size: .72rem;
+}
+
+/* =========================
+   SPECIAL TECHNOLOGY COLORS
+========================= */
+
+.skills .skill .render {
+    background: rgba(152, 87, 255, .16);
+    color: #bb9aff;
+}
+
+.skills .skill .node {
+    color: #83d69b;
+    background: rgba(70, 180, 100, .13);
+}
+
+.skills .skill .express {
+    color: #e5e9f1;
+    background: rgba(180, 190, 205, .12);
+}
+
+/* =========================
+   HIDDEN SKILLS
+   Supports existing View More
+========================= */
+
+.skills .skill-hidden {
+    display: none;
+}
+
+.skills.show-all .skill-hidden {
+    display: grid;
+    animation: skillReveal .35s ease both;
+}
+
+@keyframes skillReveal {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   LEGACY SKILL CARD
+========================= */
 
 .skill-card {
     min-height: 90px;
@@ -1132,10 +1269,15 @@ button {
     align-items: center;
     justify-content: center;
     gap: 7px;
+
     border: 1px solid var(--border);
     border-radius: 12px;
     background: linear-gradient(145deg, #142849, #0a1730);
-    transition: transform .25s, border-color .25s, box-shadow .25s;
+
+    transition:
+        transform .25s,
+        border-color .25s,
+        box-shadow .25s;
 }
 
 .skill-card:hover {
@@ -1157,6 +1299,43 @@ button {
     color: #d7e2f1;
     font-size: .68rem;
 }
+
+/* =========================
+   RESPONSIVE GRID
+========================= */
+
+@media (max-width: 1100px) {
+    .skills .skill-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .skills .skill-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 9px;
+    }
+}
+
+@media (max-width: 420px) {
+    .skills .skill-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .skills .skill,
+    .skills .skill b {
+        transition: none;
+    }
+
+    .skills .skill-hidden {
+        animation: none !important;
+    }
+}
+
 
 /* =========================
    CONTACT
@@ -6267,5 +6446,342 @@ main,
     background:
         radial-gradient(ellipse at 50% 65%, rgba(210,151,91,.30), transparent 60%),
         linear-gradient(135deg, #352725, #765044 55%, #171a2b) !important;
+}
+
+
+/* =========================================
+   SKILL ICONS — VIBRANT ORIGINAL-STYLE COLORS
+========================================= */
+
+/* Frameworks — purple */
+#skills .skill:nth-child(9) b,
+#skills .skill:nth-child(10) b,
+#skills .skill:nth-child(11) b,
+#skills .skill:nth-child(12) b {
+    color: #ffffff;
+    background: #8055bd;
+    border: 1px solid #a985e8;
+}
+
+/* Databases — blue */
+#skills .skill:nth-child(13) b,
+#skills .skill:nth-child(14) b,
+#skills .skill:nth-child(15) b {
+    color: #ffffff;
+    background: #347fc0;
+    border: 1px solid #70b5f0;
+}
+
+/* Hosting — violet */
+#skills .skill:nth-child(18) b {
+    color: #ffffff;
+    background: #7955bd;
+    border: 1px solid #a68ae8;
+}
+
+/* Software Development — purple */
+#skills .skill:nth-child(19) b,
+#skills .skill:nth-child(20) b,
+#skills .skill:nth-child(21) b,
+#skills .skill:nth-child(22) b {
+    color: #ffffff;
+    background: #8955a8;
+    border: 1px solid #bd83d9;
+}
+
+/* Development practices — blue violet */
+#skills .skill:nth-child(23) b,
+#skills .skill:nth-child(24) b,
+#skills .skill:nth-child(25) b,
+#skills .skill:nth-child(26) b {
+    color: #ffffff;
+    background: #526bb5;
+    border: 1px solid #8299e8;
+}
+
+/* Data Analysis — teal */
+#skills .skill:nth-child(27) b,
+#skills .skill:nth-child(28) b,
+#skills .skill:nth-child(29) b,
+#skills .skill:nth-child(30) b,
+#skills .skill:nth-child(31) b {
+    color: #ffffff;
+    background: #278b83;
+    border: 1px solid #62c9bd;
+}
+
+/* Statistics — golden orange */
+#skills .skill:nth-child(32) b,
+#skills .skill:nth-child(33) b,
+#skills .skill:nth-child(34) b,
+#skills .skill:nth-child(35) b {
+    color: #263044;
+    background: #e8bd55;
+    border: 1px solid #f5d77d;
+}
+
+/* Data Mining — green */
+#skills .skill:nth-child(36) b,
+#skills .skill:nth-child(37) b,
+#skills .skill:nth-child(38) b,
+#skills .skill:nth-child(39) b {
+    color: #ffffff;
+    background: #39845e;
+    border: 1px solid #75c99a;
+}
+
+/* Cybersecurity — red */
+#skills .skill:nth-child(40) b,
+#skills .skill:nth-child(41) b,
+#skills .skill:nth-child(42) b,
+#skills .skill:nth-child(43) b,
+#skills .skill:nth-child(44) b {
+    color: #ffffff;
+    background: #b95165;
+    border: 1px solid #e58a9b;
+}
+
+/* Subtle hover */
+#skills .skill b {
+    transition: transform .25s ease, filter .25s ease;
+}
+
+#skills .skill:hover b {
+    transform: scale(1.08);
+    filter: brightness(1.08);
+}
+
+
+/* =========================================
+   PROJECT SEARCH & CATEGORY FILTERS
+========================================= */
+
+.project-tools {
+    margin: 0 0 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* =========================================
+   SEARCH BAR
+========================================= */
+
+.project-search {
+    width: 100%;
+    max-width: 540px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 15px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(17, 38, 69, .95),
+        rgba(8, 22, 43, .95)
+    );
+
+    border: 1px solid rgba(93, 155, 235, .24);
+    border-radius: 10px;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+}
+
+.project-search:focus-within {
+    border-color: rgba(69, 217, 245, .65);
+
+    box-shadow:
+        0 0 0 3px rgba(69, 217, 245, .07),
+        0 5px 18px rgba(35, 130, 210, .10);
+}
+
+.project-search svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+
+    fill: none;
+    stroke: var(--cyan);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    opacity: .85;
+}
+
+.project-search input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    color: var(--white);
+    font: 400 .83rem var(--font-body);
+}
+
+.project-search input::placeholder {
+    color: #8294ad;
+    opacity: .9;
+}
+
+.project-search input::-webkit-search-cancel-button {
+    cursor: pointer;
+    filter: grayscale(1) brightness(1.8);
+}
+
+.search-shortcut {
+    color: #6f849f;
+    font: 600 .59rem var(--font-heading);
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   CATEGORY FILTER BUTTONS
+========================================= */
+
+.project-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.project-filter {
+    padding: 8px 15px;
+
+    color: #a9bad0;
+    background: rgba(15, 34, 61, .75);
+
+    border: 1px solid rgba(93, 155, 235, .18);
+    border-radius: 7px;
+
+    font: 500 .73rem var(--font-body);
+    cursor: pointer;
+
+    transition:
+        color .2s ease,
+        background .2s ease,
+        border-color .2s ease,
+        transform .2s ease;
+}
+
+.project-filter:hover {
+    color: var(--white);
+    border-color: rgba(69, 217, 245, .4);
+    background: rgba(30, 65, 100, .65);
+    transform: translateY(-2px);
+}
+
+.project-filter.active {
+    color: #eafaff;
+    background: linear-gradient(
+        135deg,
+        rgba(37, 117, 166, .55),
+        rgba(28, 69, 112, .75)
+    );
+
+    border-color: rgba(69, 217, 245, .5);
+
+    box-shadow: 0 3px 12px rgba(40, 150, 220, .10);
+}
+
+/* =========================================
+   SEARCH STATUS
+========================================= */
+
+.project-search-status {
+    color: #8498b2;
+    font-size: .72rem;
+    min-height: 15px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+    .project-tools {
+        gap: 12px;
+    }
+
+    .project-search {
+        max-width: 100%;
+        height: 44px;
+    }
+
+    .search-shortcut {
+        display: none;
+    }
+
+    .project-filters {
+        gap: 7px;
+    }
+
+    .project-filter {
+        padding: 7px 11px;
+        font-size: .68rem;
+    }
+}
+
+
+
+/* =========================
+   SKILL CATEGORY FILTERS
+========================= */
+
+.skill-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.skill-filter {
+    padding: 8px 15px;
+    color: #a9bad0;
+    background: rgba(15, 34, 61, .75);
+    border: 1px solid rgba(93, 155, 235, .18);
+    border-radius: 7px;
+    font: 500 .73rem var(--font-body);
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.skill-filter:hover {
+    color: var(--white);
+    border-color: rgba(69, 217, 245, .4);
+    transform: translateY(-2px);
+}
+
+.skill-filter.active {
+    color: #eafaff;
+    background: linear-gradient(
+        135deg,
+        rgba(37, 117, 166, .55),
+        rgba(28, 69, 112, .75)
+    );
+    border-color: rgba(69, 217, 245, .5);
+}
+
+.skills .skill[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .skill-filters {
+        gap: 7px;
+    }
+
+    .skill-filter {
+        padding: 7px 11px;
+        font-size: .68rem;
+    }
 }
 

@@ -174,19 +174,75 @@
                 <button class="text-link" id="toggleSkills">View More →</button>
             </div>
 
+            <!-- SKILL CATEGORY FILTERS -->
+            <div class="skill-filters" id="skillFilters">
+                <button class="skill-filter active" data-filter="all">All Skills</button>
+                <button class="skill-filter" data-filter="programming">Programming</button>
+                <button class="skill-filter" data-filter="web">Web Development</button>
+                <button class="skill-filter" data-filter="databases">Databases</button>
+                <button class="skill-filter" data-filter="tools">Tools & Systems</button>
+                <button class="skill-filter" data-filter="development">Software Development</button>
+                <button class="skill-filter" data-filter="analysis">Data & Analytics</button>
+                <button class="skill-filter" data-filter="cybersecurity">Cybersecurity</button>
+            </div>
+
             <div class="skill-grid">
-                <div class="skill"><b class="java">♨</b><span>Java</span></div>
-                <div class="skill"><b class="cpp">C++</b><span>C++</span></div>
-                <div class="skill"><b class="python">Py</b><span>Python</span></div>
-                <div class="skill"><b class="sql">▤</b><span>SQL</span></div>
-                <div class="skill"><b class="js">JS</b><span>JavaScript</span></div>
-                <div class="skill"><b class="html">5</b><span>HTML</span></div>
-                <div class="skill skill-hidden"><b class="css">3</b><span>CSS</span></div>
-                <div class="skill skill-hidden"><b class="git">⌘</b><span>Git / GitHub</span></div>
-                <div class="skill skill-hidden"><b class="react">⚛</b><span>React</span></div>
-                <div class="skill skill-hidden"><b class="agile">A</b><span>Agile</span></div>
-                <div class="skill skill-hidden"><b class="scrum">S</b><span>Scrum</span></div>
-                <div class="skill skill-hidden"><b class="render">R</b><span>Render</span></div>
+
+                <!-- Programming Languages -->
+                <div class="skill" data-category="programming"><b class="java">♨</b><span>Java</span></div>
+                <div class="skill" data-category="programming"><b class="cpp">C++</b><span>C++</span></div>
+                <div class="skill" data-category="programming"><b class="python">Py</b><span>Python</span></div>
+                <div class="skill" data-category="databases"><b class="sql">▤</b><span>SQL</span></div>
+                <div class="skill" data-category="programming"><b class="js">JS</b><span>JavaScript</span></div>
+                <div class="skill" data-category="web"><b class="html">5</b><span>HTML</span></div>
+
+                <!-- Frameworks & Web Technologies -->
+                <div class="skill skill-hidden" data-category="web"><b class="css">3</b><span>CSS</span></div>
+                <div class="skill skill-hidden" data-category="web"><b class="react">⚛</b><span>React</span></div>
+                <div class="skill skill-hidden" data-category="development"><b>JFX</b><span>JavaFX</span></div>
+                <div class="skill skill-hidden" data-category="web"><b>N</b><span>Node.js</span></div>
+                <div class="skill skill-hidden" data-category="web"><b>E</b><span>Express.js</span></div>
+                <div class="skill skill-hidden" data-category="web"><b>API</b><span>REST API Development</span></div>
+
+                <!-- Databases & Developer Tools -->
+                <div class="skill skill-hidden" data-category="databases"><b>DB</b><span>SQLite</span></div>
+                <div class="skill skill-hidden" data-category="databases"><b>P</b><span>PostgreSQL</span></div>
+                <div class="skill skill-hidden" data-category="databases"><b>N</b><span>Neon Database</span></div>
+                <div class="skill skill-hidden" data-category="tools"><b class="git">⌘</b><span>Git</span></div>
+                <div class="skill skill-hidden" data-category="tools"><b class="git">GH</b><span>GitHub</span></div>
+                <div class="skill skill-hidden" data-category="tools"><b class="render">R</b><span>Render</span></div>
+
+                <!-- Software Development -->
+                <div class="skill skill-hidden" data-category="development"><b>OOP</b><span>Object-Oriented Programming</span></div>
+                <div class="skill skill-hidden" data-category="development"><b>DSA</b><span>Data Structures & Algorithms</span></div>
+                <div class="skill skill-hidden" data-category="development"><b>D</b><span>Debugging</span></div>
+                <div class="skill skill-hidden" data-category="development"><b>T</b><span>Software Testing</span></div>
+                <div class="skill skill-hidden" data-category="development"><b>AG</b><span>Agile Development</span></div>
+                <div class="skill skill-hidden" data-category="development"><b>SC</b><span>Scrum</span></div>
+                <div class="skill skill-hidden" data-category="databases"><b>DB</b><span>Database Design</span></div>
+                <div class="skill skill-hidden" data-category="databases"><b>DN</b><span>Database Normalization</span></div>
+
+                <!-- Data Analysis & Statistics -->
+                <div class="skill skill-hidden" data-category="tools"><b>EX</b><span>Excel</span></div>
+                <div class="skill skill-hidden" data-category="analysis"><b>DA</b><span>Data Analysis</span></div>
+                <div class="skill skill-hidden" data-category="analysis"><b>DC</b><span>Data Cleaning</span></div>
+                <div class="skill skill-hidden" data-category="analysis"><b>DP</b><span>Data Preprocessing</span></div>
+                <div class="skill skill-hidden" data-category="analysis"><b>DV</b><span>Data Visualization</span></div>
+                <div class="skill skill-hidden" data-category="analysis"><b>ST</b><span>Statistical Analysis</span></div>
+                <div class="skill skill-hidden" data-category="analysis"><b>HT</b><span>Hypothesis Testing</span></div>
+                <div class="skill skill-hidden" data-category="analysis"><b>PR</b><span>Probability</span></div>
+                <div class="skill skill-hidden" data-category="analysis"><b>DS</b><span>Descriptive Statistics</span></div>
+                <div class="skill skill-hidden" data-category="analysis"><b>DM</b><span>Data Mining</span></div>
+                <div class="skill skill-hidden" data-category="analysis"><b>PCA</b><span>Principal Component Analysis</span></div>
+                <div class="skill skill-hidden" data-category="analysis"><b>ML</b><span>Predictive Modeling</span></div>
+                <div class="skill skill-hidden" data-category="analysis"><b>SQL</b><span>SQL Querying</span></div>
+
+                <!-- Cybersecurity & Systems -->
+                <div class="skill skill-hidden" data-category="cybersecurity"><b>DF</b><span>Digital Forensics</span></div>
+                <div class="skill skill-hidden" data-category="cybersecurity"><b>FS</b><span>File System Analysis</span></div>
+                <div class="skill skill-hidden" data-category="tools"><b>CLI</b><span>Command-Line Tools</span></div>
+                <div class="skill skill-hidden" data-category="cybersecurity"><b>CS</b><span>Cybersecurity Fundamentals</span></div>
+                <div class="skill skill-hidden" data-category="tools"><b class="postman">P</b><span>Postman</span></div>
             </div>
         </section>
 
@@ -200,10 +256,45 @@
                 <button class="text-link" id="toggleProjects">View More →</button>
             </div>
 
+            <!-- PROJECT SEARCH & FILTERS -->
+            <div class="project-tools">
+                <div class="project-filters" id="projectFilters">
+                    <button class="project-filter active" type="button" data-filter="all">
+                        All Projects
+                    </button>
+
+                    <button class="project-filter" type="button" data-filter="software">
+                        Software
+                    </button>
+
+                    <button class="project-filter" type="button" data-filter="web">
+                        Web Development
+                    </button>
+
+                    <button class="project-filter" type="button" data-filter="data">
+                        Data Science
+                    </button>
+
+                    <button class="project-filter" type="button" data-filter="games">
+                        Games
+                    </button>
+
+                    <button class="project-filter" type="button" data-filter="ai">
+                        AI & Research
+                    </button>
+                </div>
+
+                <div class="project-search-status" id="projectSearchStatus" aria-live="polite">
+                    Explore my projects by name, technology, or category.
+                </div>
+
+            </div>
+
+
             <div class="project-grid">
 
                 <!-- VITIA -->
-                <article class="project-card">
+                <article class="project-card" data-category="software">
                     <div class="project-image dashboard-image">
                         <span class="project-number">01 / CLIENT PROJECT · FALL 2026</span>
                         <div class="dashboard-art">
@@ -227,7 +318,7 @@
                 </article>
 
                 <!-- CUSTOMER SEGMENTATION -->
-                <article class="project-card">
+                <article class="project-card" data-category="data">
                     <div class="project-image data-image">
                         <span class="project-number">02 / DATA MINING · FALL 2026</span>
                         <div class="data-art">
@@ -247,7 +338,7 @@
                 </article>
 
                 <!-- GRAVITY MAZE -->
-                <article class="project-card">
+                <article class="project-card" data-category="games">
                     <div class="project-image maze-image">
                         <span class="project-number">03 / GAME DEVELOPMENT · WINTER 2026</span>
                         <div class="maze-art">
@@ -310,7 +401,7 @@
                 </article>
 
                 <!-- INFINITY MARKETPLACE -->
-                <article class="project-card" project-hidden>
+                <article class="project-card" project-hidden data-category="web">
                     <div class="project-image marketplace-image">
                         <span class="project-number">04 / WEB DEVELOPMENT · WINTER 2026</span>
                         <div class="marketplace-art">
@@ -357,7 +448,7 @@
                 </article>
 
                 <!-- STOCKS APP -->
-                <article class="project-card" project-hidden>
+                <article class="project-card" project-hidden data-category="web">
                     <div class="project-image stocks-image">
                         <span class="project-number">05 / WEB DEVELOPMENT · WINTER 2026</span>
                         <div class="stocks-art">
@@ -402,7 +493,7 @@
                 </article>
 
                 <!-- PIZZA COMPANY -->
-                <article class="project-card" project-hidden>
+                <article class="project-card" project-hidden data-category="software">
                     <div class="project-image pizza-image">
                         <span class="project-number">06 / JAVA DEVELOPMENT · FALL 2025</span>
                         
@@ -437,7 +528,7 @@
                 </article>
 
                 <!-- HANGMAN -->
-                <article class="project-card" project-hidden>
+                <article class="project-card" project-hidden data-category="games">
                     <div class="project-image hangman-image">
                         <span class="project-number">07 / GAME DEVELOPMENT · FALL 2025</span>
                         <div class="simple-art hangman-art">
@@ -470,7 +561,7 @@
                 </article>
 
                 <!-- GRINGOTTS -->
-                <article class="project-card" project-hidden>
+                <article class="project-card" project-hidden data-category="software">
                     <div class="project-image bank-image">
                         <span class="project-number">08 / APPLICATION DEVELOPMENT · FALL 2025</span>
                         <div class="bank-art">
@@ -491,7 +582,7 @@
                 </article>
 
                 <!-- BIKE SHARING -->
-                <article class="project-card" project-hidden>
+                <article class="project-card" project-hidden data-category="data">
                     <div class="project-image bike-image">
                         <span class="project-number">09 / DATABASE ANALYSIS · WINTER 2026</span>
                         <div class="simple-art">🚲</div>
@@ -508,7 +599,7 @@
                 </article>
 
                 <!-- WEATHER -->
-                <article class="project-card" project-hidden>
+                <article class="project-card" project-hidden data-category="data">
                     <div class="project-image weather-image">
                         <span class="project-number">10 / DATA ANALYSIS · WINTER 2026</span>
                         
@@ -553,7 +644,7 @@
                 </article>
 
                 <!-- EDA -->
-                <article class="project-card" project-hidden>
+                <article class="project-card" project-hidden data-category="data">
                     <div class="project-image data-image">
                         <span class="project-number">11 / DATA ANALYSIS · WINTER 2026</span>
                         <div class="data-art">
@@ -573,7 +664,7 @@
                 </article>
 
                 <!-- LIBRARY -->
-                <article class="project-card" project-hidden>
+                <article class="project-card" project-hidden data-category="software">
                     <div class="project-image library-image">
                         <span class="project-number">12 / APPLICATION DEVELOPMENT · WINTER 2025</span>
                         <div class="library-art">
@@ -617,7 +708,7 @@
                 </article>
 
                 <!-- ADVENTURE GAME -->
-                <article class="project-card" project-hidden>
+                <article class="project-card" project-hidden data-category="games">
                     <div class="project-image adventure-image">
                         <span class="project-number">13 / GAME DEVELOPMENT · WINTER 2025</span>
                         <div class="adventure-art">
@@ -654,7 +745,7 @@
                 </article>
 
                 <!-- HARRY POTTER TAVERN -->
-                <article class="project-card" project-hidden>
+                <article class="project-card" project-hidden data-category="web">
                     <div class="project-image tavern-image">
                         <span class="project-number">14 / WEB DEVELOPMENT · WINTER 2026</span>
                         <div class="tavern-art">
@@ -692,7 +783,7 @@
                 </article>
 
                 <!-- AI AGENT -->
-                <article class="project-card" project-hidden>
+                <article class="project-card" project-hidden data-category="ai">
                     <div class="project-image ai-image">
                         <span class="project-number">15 / ARTIFICIAL INTELLIGENCE · WINTER 2026</span>
                         <div class="ai-agent-art">
@@ -734,7 +825,7 @@
                 </article>
 
                 <!-- RESEARCH SYMPOSIUM -->
-                <article class="project-card" project-hidden>
+                <article class="project-card" project-hidden data-category="ai">
                     <div class="project-image symposium-image">
                         <span class="project-number">16 / RESEARCH · FALL 2025</span>
                         <div class="symposium-art">
@@ -789,7 +880,7 @@
                 </article>
 
                 <!-- DYNAMIC HOURGLASS -->
-                <article class="project-card" project-hidden>
+                <article class="project-card" project-hidden data-category="software">
                     <div class="project-image hourglass-image">
                         <div class="hourglass-art">
                             <div class="sand-top"></div>
@@ -823,7 +914,7 @@
                 </article>
 
                 <!-- SEAT THE AVENGERS -->
-                <article class="project-card" project-hidden>
+                <article class="project-card" project-hidden data-category="software">
                     <div class="project-image avengers-image">
                         <div class="seating-art">
                             <div class="seat-row">
@@ -867,7 +958,7 @@
 
 
                 <!-- HOUR-GLASS -->
-                <article class="project-card" project-hidden>
+                <article class="project-card" project-hidden data-category="software">
                     <div class="project-image java-hourglass-image">
                         <div class="java-hourglass-art">
                             <div class="sand-top"></div>
@@ -902,7 +993,7 @@
                 </article>
                 
                 <!-- ROCK COLLECTOR GAME -->
-                <article class="project-card" project-hidden>
+                <article class="project-card" project-hidden data-category="games">
                     <div class="project-image rock-collector-image">
                         <span class="project-number"> / JAVA DEVELOPMENT</span>
 

@@ -79,69 +79,186 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* =========================
-       VIEW MORE - SKILLS
-    ========================= */
 
-    const skillsButton = document.getElementById("toggleSkills");
-    const extraSkills = document.querySelectorAll(".skill-hidden");
+/* =========================
+   SKILL CATEGORY FILTERS + VIEW MORE
+========================= */
 
-    extraSkills.forEach(card => {
-        card.hidden = true;
+const skillFilters = document.querySelectorAll(".skill-filter");
+const skillCards = document.querySelectorAll(".skill-grid .skill");
+const toggleSkills = document.getElementById("toggleSkills");
+const skillsSection = document.getElementById("skills");
+
+let activeSkillFilter = "all";
+let skillsExpanded = false;
+
+function updateSkills() {
+
+    skillCards.forEach(card => {
+
+        const category = card.dataset.category;
+        const isExtraSkill = card.classList.contains("skill-hidden");
+
+        const matchesCategory =
+            activeSkillFilter === "all" ||
+            category === activeSkillFilter;
+
+        const shouldShow =
+            matchesCategory &&
+            (
+                activeSkillFilter !== "all" ||
+                skillsExpanded ||
+                !isExtraSkill
+            );
+
+        card.hidden = !shouldShow;
+
     });
 
-    if (skillsButton) {
-        skillsButton.dataset.expanded = "false";
-
-        skillsButton.addEventListener("click", () => {
-            const isExpanded =
-                skillsButton.dataset.expanded !== "true";
-
-            extraSkills.forEach(card => {
-                card.hidden = !isExpanded;
-            });
-
-            skillsButton.dataset.expanded = String(isExpanded);
-
-            skillsButton.textContent = isExpanded
-                ? "View Less ↑"
-                : "View More →";
-        });
+    // Show all matching skills when a category is selected
+    // or when View More is expanded.
+    if (skillsSection) {
+        skillsSection.classList.toggle(
+            "show-all",
+            activeSkillFilter !== "all" || skillsExpanded
+        );
     }
 
+    // View More is only available under All Skills.
+    if (toggleSkills) {
 
-    /* =========================
-       VIEW MORE - PROJECTS
-    ========================= */
+        toggleSkills.hidden = activeSkillFilter !== "all";
 
-    const projectsButton = document.getElementById("toggleProjects");
+        toggleSkills.textContent = skillsExpanded
+            ? "View Less ↑"
+            : "View More →";
 
-    const extraProjects = document.querySelectorAll(
-        ".project-card[project-hidden]"
-    );
+        toggleSkills.setAttribute(
+            "aria-expanded",
+            String(skillsExpanded)
+        );
+    }
+}
 
-    extraProjects.forEach(card => {
-        card.hidden = true;
+// Category filter buttons
+skillFilters.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        activeSkillFilter = button.dataset.filter;
+
+        // Reset expansion when changing categories
+        skillsExpanded = false;
+
+        skillFilters.forEach(filter => {
+            filter.classList.toggle("active", filter === button);
+        });
+
+        updateSkills();
+
     });
 
+});
+
+// View More / View Less
+if (toggleSkills) {
+
+    toggleSkills.addEventListener("click", () => {
+
+        skillsExpanded = !skillsExpanded;
+
+        updateSkills();
+
+    });
+
+}
+
+updateSkills();
+
+
+
+
+    
+/* =========================
+   PROJECT FILTERS + VIEW MORE
+========================= */
+
+const projectsButton = document.getElementById("toggleProjects");
+const projectFilters = document.querySelectorAll(".project-filter");
+const projectCards = document.querySelectorAll(".project-card");
+const projectStatus = document.getElementById("projectSearchStatus");
+
+let activeProjectFilter = "all";
+let projectsExpanded = false;
+
+function updateProjects() {
+    let visibleCount = 0;
+
+    projectCards.forEach(card => {
+        const category = card.dataset.category;
+        const isExtraProject = card.hasAttribute("project-hidden");
+
+        // Show every matching project when a category is selected.
+        // For All Projects, preserve the original View More behavior.
+        const matchesCategory =
+            activeProjectFilter === "all" ||
+            category === activeProjectFilter;
+
+        const shouldShow =
+            matchesCategory &&
+            (activeProjectFilter !== "all" ||
+             projectsExpanded ||
+             !isExtraProject);
+
+        card.hidden = !shouldShow;
+
+        if (shouldShow) {
+            visibleCount++;
+        }
+    });
+
+    // Update View More button
     if (projectsButton) {
-        projectsButton.dataset.expanded = "false";
+        const showViewMore = activeProjectFilter === "all";
 
-        projectsButton.addEventListener("click", () => {
-            const isExpanded =
-                projectsButton.dataset.expanded !== "true";
+        projectsButton.hidden = !showViewMore;
 
-            extraProjects.forEach(card => {
-                card.hidden = !isExpanded;
-            });
-
-            projectsButton.dataset.expanded = String(isExpanded);
-
-            projectsButton.textContent = isExpanded
-                ? "View Less ↑"
-                : "View More →";
-        });
+        projectsButton.textContent = projectsExpanded
+            ? "View Less ↑"
+            : "View More →";
     }
+
+    // Update result message
+    if (projectStatus) {
+        projectStatus.textContent =
+            `Showing ${visibleCount} project${visibleCount !== 1 ? "s" : ""}.`;
+    }
+}
+
+// Category filter buttons
+projectFilters.forEach(button => {
+    button.addEventListener("click", () => {
+        activeProjectFilter = button.dataset.filter;
+
+        projectFilters.forEach(filter => {
+            filter.classList.toggle("active", filter === button);
+        });
+
+        updateProjects();
+    });
+});
+
+// View More / View Less
+if (projectsButton) {
+    projectsButton.addEventListener("click", () => {
+        projectsExpanded = !projectsExpanded;
+        updateProjects();
+    });
+}
+
+// Initial display
+updateProjects();
+
 
     // =========================
     // VIEW MORE - ACHIEVEMENTS
