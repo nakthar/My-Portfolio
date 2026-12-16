@@ -259,7 +259,7 @@ button {
     max-width: 410px;
     margin-top: 16px;
     color: var(--muted);
-    font-size: .91rem;
+    font-size: 15px;
     line-height: 1.8;
 }
 
@@ -318,6 +318,7 @@ button {
     color: #8fa5c5;
     font-size: .72rem;
     transition: color .2s;
+    font-size: 13px;
 }
 
 .hero-socials a:hover {
@@ -541,7 +542,7 @@ button {
 .about-description p {
     max-width: 520px;
     color: var(--muted);
-    font-size: .83rem;
+    font-size: 15px;
     line-height: 1.8;
 }
 
@@ -605,7 +606,7 @@ button {
 
 .stat-card small {
     color: var(--muted);
-    font-size: .62rem;
+    font-size: 14px;
     text-align: center;
 }
 
@@ -945,7 +946,7 @@ button {
     border-radius: 20px;
     background: rgba(47, 116, 204, .1);
     color: #a9d8f5;
-    font-size: .6rem;
+    font-size: 20px;
 }
 
 .project-link,
@@ -1486,8 +1487,11 @@ button {
 .timeline-card p {
     margin-top: 8px;
     color: var(--muted);
-    font-size: .8rem;
     line-height: 1.75;
+}
+
+#timelineP {
+    font-size: 15px;
 }
 
 /* =========================
@@ -1812,6 +1816,7 @@ body {
     margin: 0;
     padding: 0;
     overflow-x: clip;
+    font-size: 16px;
 }
 
 .portfolio {
@@ -1941,7 +1946,7 @@ main,
 
 .project-info p {
     color: #aab8d0;
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.7;
     margin-bottom: 16px;
 }
@@ -2044,7 +2049,7 @@ main,
     gap: 10px;
     margin-bottom: 12px;
     color: var(--cyan);
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .timeline-card h3 {
@@ -2283,6 +2288,10 @@ main,
     border-radius: 16px;
 }
 
+#contactP {
+    font-size: 14px;
+}
+
 .contact-info h3,
 .contact-form h3 {
     font-family: var(--font-heading);
@@ -2478,6 +2487,7 @@ main,
     margin: 0 auto;
     text-align: center;
     line-height: 1.8;
+    font-size: 14px;
 }
 
 /* If your HTML uses the older .connect structure */
@@ -2632,6 +2642,7 @@ main,
 .contact-info {
     padding: 35px;
 }
+
 
 /* Responsive */
 @media (max-width: 800px) {
@@ -2882,7 +2893,7 @@ main,
 .challenge-part p {
     margin: 0;
     color: var(--muted);
-    font-size: 0.88rem;
+    font-size: 15px;
     line-height: 1.7;
 }
 
@@ -3016,7 +3027,7 @@ main,
     max-width: 290px;
     margin: 0;
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: 15px;
     line-height: 1.7;
 }
 
@@ -3096,6 +3107,7 @@ main,
     color: var(--muted);
     font-size: 0.9rem;
     line-height: 1.7;
+    font-size: 15px;
 }
 
 
@@ -6654,6 +6666,7 @@ main,
 }
 
 .project-filter {
+
     padding: 8px 15px;
 
     color: #a9bad0;
@@ -6690,6 +6703,8 @@ main,
     border-color: rgba(69, 217, 245, .5);
 
     box-shadow: 0 3px 12px rgba(40, 150, 220, .10);
+
+    font-size: 14px;
 }
 
 /* =========================================
@@ -6752,6 +6767,7 @@ main,
     font: 500 .73rem var(--font-body);
     cursor: pointer;
     transition: .2s ease;
+    font-size: 13px;
 }
 
 .skill-filter:hover {
@@ -6851,4 +6867,8 @@ main,
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+body {
+    font-size: 18px;
 }
