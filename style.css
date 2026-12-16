@@ -6785,3 +6785,70 @@ main,
     }
 }
 
+/* =========================
+   HERO PROFILE IMAGE
+========================= */
+
+.profile-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 420px;
+}
+
+.profile-glow {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    background: linear-gradient(135deg, #46b5ff, #8b5cf6);
+    border-radius: 50%;
+    filter: blur(85px);
+    opacity: 0.25;
+}
+
+.profile-image-container {
+    position: relative;
+    width: 320px;
+    height: 320px;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 2px solid rgba(70, 181, 255, 0.6);
+    box-shadow: 0 0 35px rgba(70, 181, 255, 0.2);
+    z-index: 1;
+}
+
+.profile-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+}
+
+.profile-decoration {
+    position: absolute;
+    border: 1px solid rgba(70, 181, 255, 0.4);
+    border-radius: 50%;
+}
+
+.decoration-one {
+    width: 360px;
+    height: 360px;
+}
+
+.decoration-two {
+    width: 390px;
+    height: 390px;
+    border-color: rgba(139, 92, 246, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
